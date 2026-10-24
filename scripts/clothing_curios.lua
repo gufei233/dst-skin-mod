@@ -542,6 +542,7 @@ local _ =
         rarity = "Classy",
         rarity_modifier = "Woven",
         release_group = groupid,
+        symbol_hides = { "skirt", },
     },
 
     custom_body_onepiece3_beach =
@@ -559,6 +560,7 @@ local _ =
         rarity = "Classy",
         rarity_modifier = "Woven",
         release_group = groupid,
+        symbol_hides = { "skirt", },
     },
 
     custom_body_onepiece_beach =
@@ -576,6 +578,7 @@ local _ =
         rarity = "Classy",
         rarity_modifier = "Woven",
         release_group = groupid,
+        symbol_hides = { "skirt", },
     },
 
     custom_body_outerwear_quilted_red_cardinal =
@@ -925,6 +928,7 @@ local _ =
         rarity = "Classy",
         rarity_modifier = "Woven",
         release_group = groupid,
+        symbol_hides = { "skirt", },
     },
 
     custom_body_sailor3_beach =
@@ -942,6 +946,7 @@ local _ =
         rarity = "Classy",
         rarity_modifier = "Woven",
         release_group = groupid,
+        symbol_hides = { "skirt", },
     },
 
     custom_body_sailor_beach =
@@ -959,6 +964,7 @@ local _ =
         rarity = "Classy",
         rarity_modifier = "Woven",
         release_group = groupid,
+        symbol_hides = { "skirt", },
     },
 
     custom_body_silk_eveningrobe_blue_frost =
@@ -2002,6 +2008,24 @@ local _ =
         torso_tuck = "untucked",
         type = "body",
     },
+    custom_body_walter_pirate =
+    {
+        affinity = "walter",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_body_walter_pirate.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_body_walter_pirate.dyn"),
+        },
+        build_name_override = "custom_body_walter_pirate",
+        type = "body",
+        skin_tags = { "PIRATE", "CLOTHING_BODY", "CLOTHING", },
+        symbol_overrides = { "torso", "arm_upper", "arm_lower", },
+        symbol_hides = { "arm_upper_skin", },
+        torso_tuck = "untucked",
+        rarity = "Distinguished",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_body_walter_rose =
     {
         affinity = "walter",
@@ -2211,6 +2235,26 @@ local _ =
         torso_tuck = "skirt",
         type = "body",
     },
+    custom_body_wanda_pirate =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_body_wanda_pirate.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_body_wanda_pirate.dyn"),
+        },
+        build_name_override = "custom_body_wanda_pirate",
+        type = "body",
+        skin_tags = { "PIRATE", "CLOTHING_BODY", "CLOTHING", },
+        symbol_overrides = { "arm_upper", "leg", "torso", "torso_pelvis", },
+        symbol_overrides_by_character = { default = { leg = "leg_wilson", torso = "torso", },walter = { leg = "leg_walter", torso = "torso_walter", },wanda = { leg = "leg_wanda", torso = "torso_wanda", },warly = { leg = "leg_warly", torso = "torso_warly", },waxwell = { leg = "leg_waxwell", torso = "torso_waxwell", },webber = { leg = "leg_webber", torso = "torso_webber", },wormwood = { leg = "leg_wormwood", torso = "torso_wormwood", },wortox = { leg = "leg_wortox", torso = "torso_wortox", },wurt = { leg = "leg_wurt", torso = "torso_wurt", },wx78 = { leg = "leg_wx78", torso = "torso_wx78", },},
+        symbol_overrides_old = { torso = "torso_old", torso_pelvis = "torso_pelvis_old", },
+        symbol_hides = { "skirt", },
+        torso_tuck = "skirt",
+        rarity = "Distinguished",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_body_wanda_rose =
     {
         affinity = "wanda",
@@ -2263,6 +2307,43 @@ local _ =
         torso_tuck = "untucked",
         type = "body",
     },
+    custom_body_wanda_survivor =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_body_wanda_survivor.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_body_wanda_survivor.dyn"),
+        },
+        build_name_override = "custom_body_wanda_survivor",
+        type = "body",
+        skin_tags = { "SURVIVOR", "CLOTHING_BODY", "CLOTHING", },
+        symbol_overrides = { "arm_upper", "skirt", "torso", "torso_pelvis", },
+        symbol_overrides_old = { skirt = "skirt_old", torso = "torso_old", torso_pelvis = "torso_pelvis_old", },
+        torso_tuck = "skirt",
+        rarity = "Distinguished",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
+    custom_body_wanda_victorian =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_body_wanda_victorian.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_body_wanda_victorian.dyn"),
+        },
+        build_name_override = "custom_body_wanda_victorian",
+        type = "body",
+        skin_tags = { "VICTORIAN", "CLOTHING_BODY", "CLOTHING", },
+        symbol_overrides = { "arm_lower", "arm_upper", "leg", "skirt", "torso", "torso_pelvis", },
+        symbol_overrides_old = { skirt = "skirt_old", torso = "torso_old", torso_pelvis = "torso_pelvis_old", },
+        symbol_hides = { "arm_upper_skin", },
+        torso_tuck = "untucked",
+        rarity = "Distinguished",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_body_wanda_western =
     {
         affinity = "wes",
@@ -2281,6 +2362,26 @@ local _ =
         torso_tuck = "untucked",
         type = "body",
     },
+    custom_body_wanda_whiterabbit =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_body_wanda_whiterabbit.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_body_wanda_whiterabbit.dyn"),
+        },
+        build_name_override = "custom_body_wanda_whiterabbit",
+        type = "body",
+        skin_tags = { "HALLOWED", "CLOTHING_BODY", "CLOTHING", },
+        symbol_overrides = { "arm_lower", "arm_upper", "hand", "leg", "torso", "torso_pelvis", },
+        symbol_overrides_old = { torso = "torso_old", torso_pelvis = "torso_pelvis_old", },
+        symbol_hides = { "arm_upper_skin", "skirt", },
+        symbol_in_base_hides = { "arm_lower_cuff", },
+        torso_tuck = "untucked",
+        rarity = "Distinguished",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_body_wanda_yule =
     {
         affinity = "wanda",
@@ -2569,8 +2670,8 @@ local _ =
         rarity_modifier = "Woven",
         release_group = groupid,
         skin_tags = { "ANCIENT", "CLOTHING_BODY", "CLOTHING", },
-        symbol_overrides = { "arm_upper", "skirt", "torso", "torso_pelvis", },
-        symbol_overrides_by_character = { default = { arm_lower = "arm_lower_wilson", torso = "torso_wilson", torso_pelvis = "torso_pelvis_wilson", },walter = { arm_lower = "arm_lower_walter", torso = "torso_walter", torso_pelvis = "torso_pelvis_walter", },wanda = { arm_lower = "arm_lower_wanda", torso = "torso_wanda", torso_pelvis = "torso_pelvis_wanda", },warly = { arm_lower = "arm_lower_warly", torso = "torso_warly", torso_pelvis = "torso_pelvis_warly", },waxwell = { arm_lower = "arm_lower_waxwell", torso = "torso_waxwell", torso_pelvis = "torso_pelvis_waxwell", },webber = { arm_lower = "arm_lower_webber", torso = "torso_webber", torso_pelvis = "torso_pelvis_webber", },wormwood = { arm_lower = "arm_lower_wormwood", torso = "torso_wormwood", torso_pelvis = "torso_pelvis_wormwood", },wortox = { arm_lower = "arm_lower_wortox", torso = "torso_wortox", torso_pelvis = "torso_pelvis_wortox", },wurt = { arm_lower = "arm_lower_wurt", torso = "torso_wurt", torso_pelvis = "torso_pelvis_wurt", },wx78 = { arm_lower = "arm_lower_wx78", torso = "torso_wx78", torso_pelvis = "torso_pelvis_wx78", },},
+        symbol_overrides = { "arm_lower", "arm_upper", "arm_upper_skin", "skirt", "torso", "torso_pelvis", },
+        symbol_overrides_by_character = { default = { arm_lower = "arm_lower_wilson", arm_upper_skin = "arm_upper_skin_wilson", torso = "torso_wilson", torso_pelvis = "torso_pelvis_wilson", },walter = { arm_lower = "arm_lower_walter", arm_upper_skin = "arm_upper_skin_walter", torso = "torso_walter", torso_pelvis = "torso_pelvis_walter", },wanda = { arm_lower = "arm_lower_wanda", arm_upper_skin = "arm_upper_skin_wanda", torso = "torso_wanda", torso_pelvis = "torso_pelvis_wanda", },warly = { arm_lower = "arm_lower_warly", arm_upper_skin = "arm_upper_skin_warly", torso = "torso_warly", torso_pelvis = "torso_pelvis_warly", },waxwell = { arm_lower = "arm_lower_waxwell", arm_upper_skin = "arm_upper_skin_waxwell", torso = "torso_waxwell", torso_pelvis = "torso_pelvis_waxwell", },webber = { arm_lower = "arm_lower_webber", arm_upper_skin = "arm_upper_skin_webber", torso = "torso_webber", torso_pelvis = "torso_pelvis_webber", },wormwood = { arm_lower = "arm_lower_wormwood", arm_upper_skin = "arm_upper_skin_wormwood", torso = "torso_wormwood", torso_pelvis = "torso_pelvis_wormwood", },wortox = { arm_lower = "arm_lower_wortox", arm_upper_skin = "arm_upper_skin_wortox", torso = "torso_wortox", torso_pelvis = "torso_pelvis_wortox", },wurt = { arm_lower = "arm_lower_wurt", arm_upper_skin = "arm_upper_skin_wurt", torso = "torso_wurt", torso_pelvis = "torso_pelvis_wurt", },wx78 = { arm_lower = "arm_lower_wx78", arm_upper_skin = "arm_upper_skin_wx78", torso = "torso_wx78", torso_pelvis = "torso_pelvis_wx78", },},
         torso_tuck = "untucked",
         type = "body",
     },
@@ -6113,6 +6214,26 @@ local _ =
         torso_tuck = "untucked",
         type = "body",
     },
+    custom_body_wormwood_pirate =
+    {
+        affinity = "wormwood",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_body_wormwood_pirate.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_body_wormwood_pirate.dyn"),
+        },
+        build_name_override = "custom_body_wormwood_pirate",
+        type = "body",
+        skin_tags = { "PIRATE", "CLOTHING_BODY", "CLOTHING", },
+        symbol_overrides = { "torso_pelvis", "torso", "foot", "leg", },
+        symbol_overrides_stage2 = { torso = "torso_stage2", },
+        symbol_overrides_stage3 = { foot = "foot_stage3", torso = "torso_stage2", torso_pelvis = "torso_pelvis_stage3", },
+        symbol_overrides_stage4 = { foot = "foot_stage3", leg = "leg_stage4", torso = "torso_stage2", torso_pelvis = "torso_pelvis_stage3", },
+        torso_tuck = "untucked",
+        rarity = "Distinguished",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_body_wormwood_pumpkin =
     {
         affinity = "wormwood",
@@ -7777,6 +7898,23 @@ local _ =
         symbol_overrides = { "foot", },
         type = "feet",
     },
+    custom_feet_walter_pirate =
+    {
+        affinity = "walter",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_feet_walter_pirate.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_feet_walter_pirate.dyn"),
+        },
+        build_name_override = "custom_feet_walter_pirate",
+        type = "feet",
+        skin_tags = { "PIRATE", "CLOTHING_FEET", "CLOTHING", },
+        symbol_overrides = { "foot", },
+        rarity = "Classy",
+        rarity_modifier = "Woven",
+        feet_cuff_size = 2,
+        release_group = groupid,
+    },
+
     custom_feet_walter_survivor =
     {
         affinity = "walter",
@@ -7873,6 +8011,23 @@ local _ =
         symbol_overrides = { "foot", },
         type = "feet",
     },
+    custom_feet_wanda_pirate =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_feet_wanda_pirate.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_feet_wanda_pirate.dyn"),
+        },
+        build_name_override = "custom_feet_wanda_pirate",
+        type = "feet",
+        skin_tags = { "PIRATE", "CLOTHING_FEET", "CLOTHING", },
+        symbol_overrides = { "foot", },
+        rarity = "Spiffy",
+        rarity_modifier = "Woven",
+        feet_cuff_size = 3,
+        release_group = groupid,
+    },
+
     custom_feet_wanda_rose =
     {
         affinity = "wanda",
@@ -7889,6 +8044,57 @@ local _ =
         symbol_overrides = { "foot", },
         type = "feet",
     },
+    custom_feet_wanda_survivor =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_feet_wanda_survivor.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_feet_wanda_survivor.dyn"),
+        },
+        build_name_override = "custom_feet_wanda_survivor",
+        type = "feet",
+        skin_tags = { "SURVIVOR", "CLOTHING_FEET", "CLOTHING", },
+        symbol_overrides = { "foot", },
+        rarity = "Spiffy",
+        rarity_modifier = "Woven",
+        feet_cuff_size = 3,
+        release_group = groupid,
+    },
+
+    custom_feet_wanda_victorian =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_feet_wanda_victorian.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_feet_wanda_victorian.dyn"),
+        },
+        build_name_override = "custom_feet_wanda_victorian",
+        type = "feet",
+        skin_tags = { "VICTORIAN", "CLOTHING_FEET", "CLOTHING", },
+        symbol_overrides = { "foot", },
+        rarity = "Spiffy",
+        rarity_modifier = "Woven",
+        feet_cuff_size = 3,
+        release_group = groupid,
+    },
+
+    custom_feet_wanda_whiterabbit =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_feet_wanda_whiterabbit.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_feet_wanda_whiterabbit.dyn"),
+        },
+        build_name_override = "custom_feet_wanda_whiterabbit",
+        type = "feet",
+        skin_tags = { "HALLOWED", "CLOTHING_FEET", "CLOTHING", },
+        symbol_overrides = { "foot", },
+        rarity = "Spiffy",
+        rarity_modifier = "Woven",
+        feet_cuff_size = 1,
+        release_group = groupid,
+    },
+
     custom_feet_warly_candyman =
     {
         affinity = "warly",
@@ -10069,6 +10275,22 @@ local _ =
         symbol_overrides_by_character = { default = { hand = "hand_wilson", },walter = { hand = "hand_walter", },wanda = { hand = "hand_wanda", },warly = { hand = "hand_warly", },waxwell = { hand = "hand_waxwell", },webber = { hand = "hand_webber", },wormwood = { hand = "hand_wormwood", },wortox = { hand = "hand_wortox", },wurt = { hand = "hand_wurt", },wx78 = { hand = "hand_wx78", },},
         type = "hand",
     },
+    custom_hand_wanda_pirate =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_hand_wanda_pirate.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_hand_wanda_pirate.dyn"),
+        },
+        build_name_override = "custom_hand_wanda_pirate",
+        type = "hand",
+        skin_tags = { "PIRATE", "CLOTHING_HAND", "CLOTHING", },
+        symbol_overrides = { "hand", "arm_lower_cuff", },
+        rarity = "Spiffy",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_hand_wanda_rose =
     {
         affinity = "wanda",
@@ -10115,6 +10337,39 @@ local _ =
         symbol_overrides = { "arm_lower_cuff", "hand", },
         type = "hand",
     },
+    custom_hand_wanda_survivor =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_hand_wanda_survivor.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_hand_wanda_survivor.dyn"),
+        },
+        build_name_override = "custom_hand_wanda_survivor",
+        type = "hand",
+        skin_tags = { "SURVIVOR", "CLOTHING_HAND", "CLOTHING", },
+        symbol_overrides = { "arm_lower_cuff", },
+        rarity = "Spiffy",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
+    custom_hand_wanda_victorian =
+    {
+        affinity = "wanda",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_hand_wanda_victorian.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_hand_wanda_victorian.dyn"),
+        },
+        build_name_override = "custom_hand_wanda_victorian",
+        type = "hand",
+        skin_tags = { "VICTORIAN", "CLOTHING_HAND", "CLOTHING", },
+        symbol_overrides = { "hand", },
+        symbol_in_base_hides = { "arm_lower_cuff", },
+        rarity = "Spiffy",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_hand_wanda_western =
     {
         affinity = "wes",
@@ -11994,6 +12249,25 @@ local _ =
         symbol_overrides_stage4 = { arm_upper_skin = "arm_upper_skin_stage4", },
         type = "hand",
     },
+    custom_hand_wormwood_pirate =
+    {
+        affinity = "wormwood",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_hand_wormwood_pirate.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_hand_wormwood_pirate.dyn"),
+        },
+        build_name_override = "custom_hand_wormwood_pirate",
+        type = "hand",
+        skin_tags = { "PIRATE", "CLOTHING_HAND", "CLOTHING", },
+        symbol_overrides = { "hand", "hand_idle_wormwood", "arm_lower", "arm_upper", "arm_upper_skin", },
+        symbol_overrides_stage3 = { arm_upper = "arm_upper_stage3", },
+        symbol_overrides_stage4 = { arm_upper = "arm_upper_stage3", },
+        symbol_hides = { "arm_lower_cuff", },
+        rarity = "Spiffy",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_hand_wormwood_pumpkin =
     {
         affinity = "wormwood",
@@ -13650,6 +13924,23 @@ local _ =
         symbol_overrides = { "foot", "leg", "torso_pelvis", },
         type = "legs",
     },
+    custom_legs_walter_pirate =
+    {
+        affinity = "walter",
+        assets = {
+            Asset("DYNAMIC_ANIM", "anim/dynamic/custom_legs_walter_pirate.zip"),
+            Asset("PKGREF", "anim/dynamic/custom_legs_walter_pirate.dyn"),
+        },
+        build_name_override = "custom_legs_walter_pirate",
+        type = "legs",
+        skin_tags = { "PIRATE", "CLOTHING_LEGS", "CLOTHING", },
+        symbol_overrides = { "leg", "torso_pelvis", },
+        symbol_overrides_by_character = { default = { leg = "leg", },walter = { leg = "leg_walter", },wanda = { leg = "leg_wanda", },warly = { leg = "leg_warly", },waxwell = { leg = "leg_waxwell", },webber = { leg = "leg_webber", },wormwood = { leg = "leg_wormwood", },wortox = { leg = "leg_wortox", },wurt = { leg = "leg_wurt", },wx78 = { leg = "leg_wx78", },},
+        rarity = "Classy",
+        rarity_modifier = "Woven",
+        release_group = groupid,
+    },
+
     custom_legs_walter_rose =
     {
         affinity = "walter",
@@ -17461,7 +17752,8 @@ local _ =
         build_name_override = "custom_hand_winona_20s" ,
 		type = "hand",
 		skin_tags = { "CLOTHING_HAND", "CLOTHING", "TWENTIES", },
-		symbol_overrides = { "hand", "arm_lower", "arm_upper", },
+		symbol_overrides = { "hand", "arm_lower", "arm_upper", "arm_upper_skin", },
+		symbol_overrides_by_character = { default = { arm_upper_skin = "arm_upper_skin", },walter = { arm_upper_skin = "arm_upper_skin_walter", },wanda = { arm_upper_skin = "arm_upper_skin_wanda", },warly = { arm_upper_skin = "arm_upper_skin_warly", },waxwell = { arm_upper_skin = "arm_upper_skin_waxwell", },webber = { arm_upper_skin = "arm_upper_skin_webber", },wormwood = { arm_upper_skin = "arm_upper_skin_wormwood", },wortox = { arm_upper_skin = "arm_upper_skin_wortox", },wurt = { arm_upper_skin = "arm_upper_skin_wurt", },wx78 = { arm_upper_skin = "arm_upper_skin_wx78", },},
 		symbol_hides = { "arm_lower_cuff", },
 		rarity = "Spiffy",
 		rarity_modifier = "Woven",

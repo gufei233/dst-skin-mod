@@ -603,6 +603,21 @@ table.insert(prefs, CreatePrefabSkin("custom_amulet_blue_relic",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_amulet_blue_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_blue_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_amulet_blue_shadow.dyn"),
+    },
+    base_prefab = "blueamulet",
+    build_name_override = "custom_amulet_blue_shadow",
+    init_fn = function(inst) blueamulet_init_fn(inst, "custom_amulet_blue_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "AMULET_BLUE", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_amulet_green_relic",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_green_relic.zip"),
@@ -615,6 +630,21 @@ table.insert(prefs, CreatePrefabSkin("custom_amulet_green_relic",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "AMULET_GREEN", "RELIC", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_amulet_green_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_green_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_amulet_green_shadow.dyn"),
+    },
+    base_prefab = "greenamulet",
+    build_name_override = "custom_amulet_green_shadow",
+    init_fn = function(inst) greenamulet_init_fn(inst, "custom_amulet_green_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "AMULET_GREEN", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -647,6 +677,21 @@ table.insert(prefs, CreatePrefabSkin("custom_amulet_orange_relic",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_amulet_orange_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_orange_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_amulet_orange_shadow.dyn"),
+    },
+    base_prefab = "orangeamulet",
+    build_name_override = "custom_amulet_orange_shadow",
+    init_fn = function(inst) orangeamulet_init_fn(inst, "custom_amulet_orange_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "AMULET_ORANGE", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_amulet_purple_relic",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_purple_relic.zip"),
@@ -659,6 +704,21 @@ table.insert(prefs, CreatePrefabSkin("custom_amulet_purple_relic",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "AMULET_PURPLE", "RELIC", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_amulet_purple_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_purple_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_amulet_purple_shadow.dyn"),
+    },
+    base_prefab = "purpleamulet",
+    build_name_override = "custom_amulet_purple_shadow",
+    init_fn = function(inst) purpleamulet_init_fn(inst, "custom_amulet_purple_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "AMULET_PURPLE", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -721,6 +781,21 @@ table.insert(prefs, CreatePrefabSkin("custom_amulet_red_rose",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_amulet_red_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_red_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_amulet_red_shadow.dyn"),
+    },
+    base_prefab = "amulet",
+    build_name_override = "custom_amulet_red_shadow",
+    init_fn = function(inst) amulet_init_fn(inst, "custom_amulet_red_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "AMULET_RED", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_amulet_yellow_an",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_yellow_an.zip"),
@@ -777,6 +852,21 @@ table.insert(prefs, CreatePrefabSkin("custom_amulet_yellow_relic",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "AMULET_YELLOW", "RELIC", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_amulet_yellow_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_amulet_yellow_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_amulet_yellow_shadow.dyn"),
+    },
+    base_prefab = "yellowamulet",
+    build_name_override = "custom_amulet_yellow_shadow",
+    init_fn = function(inst) yellowamulet_init_fn(inst, "custom_amulet_yellow_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "AMULET_YELLOW", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -1093,6 +1183,21 @@ table.insert(prefs, CreatePrefabSkin("custom_armor_ruins_bulky",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_armor_ruins_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_armor_ruins_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_armor_ruins_chess.dyn"),
+    },
+    base_prefab = "armorruins",
+    build_name_override = "custom_armor_ruins_chess",
+    init_fn = function(inst) armorruins_init_fn(inst, "custom_armor_ruins_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "ARMORRUINS", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_armor_ruins_leaf",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_armor_ruins_leaf.zip"),
@@ -1237,6 +1342,36 @@ table.insert(prefs, CreatePrefabSkin("custom_armor_trunkvest_winter_quilted",{
     rarity = "Loyal",
     release_group = groupid,
     skin_tags = { "TRUNKVEST_WINTER", "WINTER", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_armor_voidcloth_ribbon",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_armor_voidcloth_ribbon.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_armor_voidcloth_ribbon.dyn"),
+    },
+    base_prefab = "armor_voidcloth",
+    build_name_override = "custom_armor_voidcloth_ribbon",
+    init_fn = function(inst) armor_voidcloth_init_fn(inst, "custom_armor_voidcloth_ribbon") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "ARMOR_VOIDCLOTH", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_armor_voidcloth_spooky",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_armor_voidcloth_spooky.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_armor_voidcloth_spooky.dyn"),
+    },
+    base_prefab = "armor_voidcloth",
+    build_name_override = "custom_armor_voidcloth_spooky",
+    init_fn = function(inst) armor_voidcloth_init_fn(inst, "custom_armor_voidcloth_spooky") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "ARMOR_VOIDCLOTH", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -2106,6 +2241,21 @@ table.insert(prefs, CreatePrefabSkin("custom_beargervest_rose",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_beargervest_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_beargervest_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_beargervest_shadow.dyn"),
+    },
+    base_prefab = "beargervest",
+    build_name_override = "custom_beargervest_shadow",
+    init_fn = function(inst) beargervest_init_fn(inst, "custom_beargervest_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "BEARGERVEST", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_beargervest_yule",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_beargervest_yule.zip"),
@@ -2913,6 +3063,37 @@ table.insert(prefs, CreatePrefabSkin("custom_boat_pirate_skin_item",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_boat_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_boat_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_boat_shadow.dyn"),
+    },
+    base_prefab = "boat",
+    build_name_override = "custom_boat_shadow",
+    granted_items = { "custom_walkingplank_shadow", },
+    init_fn = function(inst) boat_init_fn(inst, "custom_boat_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "BOAT", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_boat_shadow_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_boat_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_boat_shadow.dyn"),
+    },
+    base_prefab = "boat_item",
+    build_name_override = "custom_boat_shadow",
+    init_fn = function(inst) boat_item_init_fn(inst, "custom_boat_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_boat_wagstaff",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_boat_wagstaff.zip"),
@@ -3455,6 +3636,24 @@ table.insert(prefs, CreatePrefabSkin("custom_cane_candycane",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_cane_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_cane_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_cane_chess.dyn"),
+    },
+    base_prefab = "cane",
+    build_name_override = "custom_cane_chess",
+    fx_prefab = { "", "cane_chess_fx", },
+    granted_items = { "custom_orangestaff_chess", },
+    init_fn = function(inst) cane_init_fn(inst, "custom_cane_chess") end,
+    prefabs = { "cane_chess_fx", },
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "CANE", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_cane_harlequin",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_cane_harlequin.zip"),
@@ -3883,10 +4082,25 @@ table.insert(prefs, CreatePrefabSkin("custom_coldfirepit_an",{
     },
     base_prefab = "coldfirepit" ,
     build_name_override = "custom_coldfirepit_an" ,
-    init_fn = function(inst) coldfirepit_init_fn(inst, "custom_coldfirepit_an") end,
+    init_fn = function(inst) coldfirepit_init_fn(inst, "custom_coldfirepit_an", Vector3(0, 0, 0)) end,
     rarity = "Loyal",
     release_group = groupid,
     skin_tags = { "COLDFIREPIT", "ARTNOUVEAU", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_coldfirepit_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_coldfirepit_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_coldfirepit_chess.dyn"),
+    },
+    base_prefab = "coldfirepit",
+    build_name_override = "custom_coldfirepit_chess",
+    init_fn = function(inst) coldfirepit_init_fn(inst, "custom_coldfirepit_chess", Vector3(0, -30, 0)) end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "COLDFIREPIT", "CHESS", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -4610,6 +4824,186 @@ table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_carved_item",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chessblack",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chessblack.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chessblack.dyn"),
+    },
+    base_prefab = "dock_woodposts",
+    build_name_override = "custom_dock_woodposts_chessblack",
+    init_fn = function(inst) dock_woodposts_init_fn(inst, "custom_dock_woodposts_chessblack") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "DOCK_WOODPOSTS", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chessblack2",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chessblack2.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chessblack2.dyn"),
+    },
+    base_prefab = "dock_woodposts",
+    build_name_override = "custom_dock_woodposts_chessblack2",
+    init_fn = function(inst) dock_woodposts_init_fn(inst, "custom_dock_woodposts_chessblack2") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "DOCK_WOODPOSTS", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chessblack2_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chessblack2.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chessblack2.dyn"),
+    },
+    base_prefab = "dock_woodposts_item",
+    build_name_override = "custom_dock_woodposts_chessblack2",
+    init_fn = function(inst) dock_woodposts_item_init_fn(inst, "custom_dock_woodposts_chessblack2") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chessblack3",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chessblack3.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chessblack3.dyn"),
+    },
+    base_prefab = "dock_woodposts",
+    build_name_override = "custom_dock_woodposts_chessblack3",
+    init_fn = function(inst) dock_woodposts_init_fn(inst, "custom_dock_woodposts_chessblack3") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "DOCK_WOODPOSTS", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chessblack3_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chessblack3.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chessblack3.dyn"),
+    },
+    base_prefab = "dock_woodposts_item",
+    build_name_override = "custom_dock_woodposts_chessblack3",
+    init_fn = function(inst) dock_woodposts_item_init_fn(inst, "custom_dock_woodposts_chessblack3") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chessblack_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chessblack.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chessblack.dyn"),
+    },
+    base_prefab = "dock_woodposts_item",
+    build_name_override = "custom_dock_woodposts_chessblack",
+    init_fn = function(inst) dock_woodposts_item_init_fn(inst, "custom_dock_woodposts_chessblack") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chesswhite",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chesswhite.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chesswhite.dyn"),
+    },
+    base_prefab = "dock_woodposts",
+    build_name_override = "custom_dock_woodposts_chesswhite",
+    init_fn = function(inst) dock_woodposts_init_fn(inst, "custom_dock_woodposts_chesswhite") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "DOCK_WOODPOSTS", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chesswhite2",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chesswhite2.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chesswhite2.dyn"),
+    },
+    base_prefab = "dock_woodposts",
+    build_name_override = "custom_dock_woodposts_chesswhite2",
+    init_fn = function(inst) dock_woodposts_init_fn(inst, "custom_dock_woodposts_chesswhite2") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "DOCK_WOODPOSTS", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chesswhite2_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chesswhite2.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chesswhite2.dyn"),
+    },
+    base_prefab = "dock_woodposts_item",
+    build_name_override = "custom_dock_woodposts_chesswhite2",
+    init_fn = function(inst) dock_woodposts_item_init_fn(inst, "custom_dock_woodposts_chesswhite2") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chesswhite3",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chesswhite3.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chesswhite3.dyn"),
+    },
+    base_prefab = "dock_woodposts",
+    build_name_override = "custom_dock_woodposts_chesswhite3",
+    init_fn = function(inst) dock_woodposts_init_fn(inst, "custom_dock_woodposts_chesswhite3") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "DOCK_WOODPOSTS", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chesswhite3_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chesswhite3.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chesswhite3.dyn"),
+    },
+    base_prefab = "dock_woodposts_item",
+    build_name_override = "custom_dock_woodposts_chesswhite3",
+    init_fn = function(inst) dock_woodposts_item_init_fn(inst, "custom_dock_woodposts_chesswhite3") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_chesswhite_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_chesswhite.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_dock_woodposts_chesswhite.dyn"),
+    },
+    base_prefab = "dock_woodposts_item",
+    build_name_override = "custom_dock_woodposts_chesswhite",
+    init_fn = function(inst) dock_woodposts_item_init_fn(inst, "custom_dock_woodposts_chesswhite") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_dock_woodposts_decorated",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_dock_woodposts_decorated.zip"),
@@ -5279,6 +5673,21 @@ table.insert(prefs, CreatePrefabSkin("custom_endtable_cawnival",{
     rarity = "Timeless",
     release_group = groupid,
     skin_tags = { "ENDTABLE", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_endtable_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_endtable_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_endtable_chess.dyn"),
+    },
+    base_prefab = "endtable",
+    build_name_override = "custom_endtable_chess",
+    init_fn = function(inst) endtable_init_fn(inst, "custom_endtable_chess") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "ENDTABLE", "CHESS", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -6137,6 +6546,21 @@ table.insert(prefs, CreatePrefabSkin("custom_fencegate_victorianbronze_item",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_firepit_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_firepit_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_firepit_chess.dyn"),
+    },
+    base_prefab = "firepit",
+    build_name_override = "custom_firepit_chess",
+    init_fn = function(inst) firepit_init_fn(inst, "custom_firepit_chess", Vector3(0, -30, 0)) end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "FIREPIT", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_firepit_fanged",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_firepit_fanged.zip"),
@@ -6249,6 +6673,21 @@ table.insert(prefs, CreatePrefabSkin("custom_firestaff_bee",{
     build_name_override = "custom_firestaff_bee" ,
     init_fn = function(inst) firestaff_init_fn(inst, "custom_firestaff_bee") end,
     rarity = "Elegant",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_firestaff_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_firestaff_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_firestaff_chess.dyn"),
+    },
+    base_prefab = "firestaff",
+    build_name_override = "custom_firestaff_chess",
+    init_fn = function(inst) firestaff_init_fn(inst, "custom_firestaff_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { },
     type = "item",
@@ -6385,6 +6824,21 @@ table.insert(prefs, CreatePrefabSkin("custom_firesuppressor_robot",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "FIRESUPPRESSOR", "YOTP", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_firesuppressor_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_firesuppressor_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_firesuppressor_shadow.dyn"),
+    },
+    base_prefab = "firesuppressor",
+    build_name_override = "custom_firesuppressor_shadow",
+    init_fn = function(inst) firesuppressor_init_fn(inst, "custom_firesuppressor_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "FIRESUPPRESSOR", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -6578,6 +7032,21 @@ table.insert(prefs, CreatePrefabSkin("custom_footballhat_western",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "FOOTBALLHAT", "WESTERN", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_gemsocket_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_telebase_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_telebase_chess.dyn"),
+    },
+    base_prefab = "gemsocket",
+    build_name_override = "custom_telebase_chess",
+    init_fn = function(inst) gemsocket_init_fn(inst, "custom_telebase_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
     type = "item",
 }))
 
@@ -7066,6 +7535,21 @@ table.insert(prefs, CreatePrefabSkin("custom_greenstaff_an",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_greenstaff_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_greenstaff_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_greenstaff_chess.dyn"),
+    },
+    base_prefab = "greenstaff",
+    build_name_override = "custom_greenstaff_chess",
+    init_fn = function(inst) greenstaff_init_fn(inst, "custom_greenstaff_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "CHESS", "GREENSTAFF", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_greenstaff_clockwork",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_greenstaff_clockwork.zip"),
@@ -7412,6 +7896,21 @@ table.insert(prefs, CreatePrefabSkin("custom_hivehat_joker",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_hivehat_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_hivehat_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_hivehat_shadow.dyn"),
+    },
+    base_prefab = "hivehat",
+    build_name_override = "custom_hivehat_shadow",
+    init_fn = function(inst) hivehat_init_fn(inst, "custom_hivehat_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "HIVEHAT", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_hutch_fantasy",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_hutch_fantasy.zip"),
@@ -7582,6 +8081,21 @@ table.insert(prefs, CreatePrefabSkin("custom_icestaff_bee",{
     build_name_override = "custom_icestaff_bee" ,
     init_fn = function(inst) icestaff_init_fn(inst, "custom_icestaff_bee") end,
     rarity = "Elegant",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_icestaff_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_icestaff_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_icestaff_chess.dyn"),
+    },
+    base_prefab = "icestaff",
+    build_name_override = "custom_icestaff_chess",
+    init_fn = function(inst) icestaff_init_fn(inst, "custom_icestaff_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { },
     type = "item",
@@ -7793,6 +8307,21 @@ table.insert(prefs, CreatePrefabSkin("custom_krampus_sack_garden",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "KRAMPUS_SACK", "COTTAGE", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_krampus_sack_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_krampus_sack_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_krampus_sack_shadow.dyn"),
+    },
+    base_prefab = "krampus_sack",
+    build_name_override = "custom_krampus_sack_shadow",
+    init_fn = function(inst) krampus_sack_init_fn(inst, "custom_krampus_sack_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "KRAMPUS_SACK", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -8495,6 +9024,36 @@ table.insert(prefs, CreatePrefabSkin("custom_mast_rose_item",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_mast_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_mast_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_mast_shadow.dyn"),
+    },
+    base_prefab = "mast",
+    build_name_override = "custom_mast_shadow",
+    init_fn = function(inst) mast_init_fn(inst, "custom_mast_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "MAST", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_mast_shadow_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_mast_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_mast_shadow.dyn"),
+    },
+    base_prefab = "mast_item",
+    build_name_override = "custom_mast_shadow",
+    init_fn = function(inst) mast_item_init_fn(inst, "custom_mast_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_mastupgrade_lightningrod_item_nautical",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_mastupgrade_lightningrod_nautical.zip"),
@@ -9118,6 +9677,21 @@ table.insert(prefs, CreatePrefabSkin("custom_moondial_an",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_moonstaff_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_starstaff_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_starstaff_chess.dyn"),
+    },
+    base_prefab = "opalstaff",
+    build_name_override = "custom_starstaff_chess",
+    init_fn = function(inst) opalstaff_init_fn(inst, "custom_starstaff_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_moonstaff_crystal",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_starstaff_crystal.zip"),
@@ -9636,6 +10210,23 @@ table.insert(prefs, CreatePrefabSkin("custom_orangestaff_candycane",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_orangestaff_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_orangestaff_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_orangestaff_chess.dyn"),
+    },
+    base_prefab = "orangestaff",
+    build_name_override = "custom_orangestaff_chess",
+    fx_prefab = { "", "cane_chess_fx", },
+    init_fn = function(inst) orangestaff_init_fn(inst, "custom_orangestaff_chess") end,
+    prefabs = { "cane_chess_fx", },
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_orangestaff_harlequin",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_orangestaff_harlequin.zip"),
@@ -10084,6 +10675,21 @@ table.insert(prefs, CreatePrefabSkin("custom_piggyback_nose",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "YOTC", "PIGGYBACK", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_piggyback_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_piggyback_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_piggyback_shadow.dyn"),
+    },
+    base_prefab = "piggyback",
+    build_name_override = "custom_piggyback_shadow",
+    init_fn = function(inst) piggyback_init_fn(inst, "custom_piggyback_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "PIGGYBACK", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -11083,6 +11689,21 @@ table.insert(prefs, CreatePrefabSkin("custom_researchlab2_alchemytable",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_researchlab2_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_researchlab2_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_researchlab2_chess.dyn"),
+    },
+    base_prefab = "researchlab2",
+    build_name_override = "custom_researchlab2_chess",
+    init_fn = function(inst) researchlab2_init_fn(inst, "custom_researchlab2_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "CHESS", "ALCHEMY", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_researchlab2_crystal",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_researchlab2_crystal.zip"),
@@ -11460,6 +12081,21 @@ table.insert(prefs, CreatePrefabSkin("custom_researchlab4_witch_pyre",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_researchlab_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_researchlab_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_researchlab_chess.dyn"),
+    },
+    base_prefab = "researchlab",
+    build_name_override = "custom_researchlab_chess",
+    init_fn = function(inst) researchlab_init_fn(inst, "custom_researchlab_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "SCIENCEMACHINE", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_researchlab_gothic",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_researchlab_gothic.zip"),
@@ -11811,6 +12447,21 @@ table.insert(prefs, CreatePrefabSkin("custom_ruins_bat_arcane",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_ruins_bat_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_ruins_bat_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_ruins_bat_chess.dyn"),
+    },
+    base_prefab = "ruins_bat",
+    build_name_override = "custom_ruins_bat_chess",
+    init_fn = function(inst) ruins_bat_init_fn(inst, "custom_ruins_bat_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "RUINS_BAT", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_ruins_bat_heavy",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_ruins_bat_heavy.zip"),
@@ -11852,6 +12503,21 @@ table.insert(prefs, CreatePrefabSkin("custom_ruinshat_arcane",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "YOTC", "RUINSHAT", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_ruinshat_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_ruinshat_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_ruinshat_chess.dyn"),
+    },
+    base_prefab = "ruinshat",
+    build_name_override = "custom_ruinshat_chess",
+    init_fn = function(inst) ruinshat_init_fn(inst, "custom_ruinshat_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "CHESS", "RUINSHAT", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -11968,6 +12634,21 @@ table.insert(prefs, CreatePrefabSkin("custom_sanityrock_gothic",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "SANITYROCK", "GOTHIC", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_sculptingtable_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_sculptingtable_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_sculptingtable_chess.dyn"),
+    },
+    base_prefab = "sculptingtable",
+    build_name_override = "custom_sculptingtable_chess",
+    init_fn = function(inst) sculptingtable_init_fn(inst, "custom_sculptingtable_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "SCULPTINGTABLE", "CHESS", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -12604,6 +13285,22 @@ table.insert(prefs, CreatePrefabSkin("custom_spear_bee",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_spear_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_spear_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_spear_chess.dyn"),
+    },
+    base_prefab = "spear",
+    build_name_override = "custom_spear_chess",
+    granted_items = { "custom_firestaff_chess", "custom_icestaff_chess", },
+    init_fn = function(inst) spear_init_fn(inst, "custom_spear_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "SPEAR", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_spear_forge_gungnir",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_spear_forge_gungnir.zip"),
@@ -13014,6 +13711,22 @@ table.insert(prefs, CreatePrefabSkin("custom_stagehand_vintage",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_starstaff_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_starstaff_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_starstaff_chess.dyn"),
+    },
+    base_prefab = "yellowstaff",
+    build_name_override = "custom_starstaff_chess",
+    granted_items = { "custom_moonstaff_chess", },
+    init_fn = function(inst) yellowstaff_init_fn(inst, "custom_starstaff_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "YELLOWSTAFF", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_starstaff_crystal",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_starstaff_crystal.zip"),
@@ -13100,6 +13813,36 @@ table.insert(prefs, CreatePrefabSkin("custom_steeringwheel_nautical_item",{
     build_name_override = "custom_steeringwheel_nautical" ,
     init_fn = function(inst) steeringwheel_item_init_fn(inst, "custom_steeringwheel_nautical") end,
     rarity = "Loyal",
+    release_group = groupid,
+    skin_tags = { },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_steeringwheel_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_steeringwheel_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_steeringwheel_shadow.dyn"),
+    },
+    base_prefab = "steeringwheel",
+    build_name_override = "custom_steeringwheel_shadow",
+    init_fn = function(inst) steeringwheel_init_fn(inst, "custom_steeringwheel_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "STEERINGWHEEL", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_steeringwheel_shadow_item",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_steeringwheel_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_steeringwheel_shadow.dyn"),
+    },
+    base_prefab = "steeringwheel_item",
+    build_name_override = "custom_steeringwheel_shadow",
+    init_fn = function(inst) steeringwheel_item_init_fn(inst, "custom_steeringwheel_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { },
     type = "item",
@@ -13423,6 +14166,21 @@ table.insert(prefs, CreatePrefabSkin("custom_tacklecontainer_shell",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_telebase_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_telebase_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_telebase_chess.dyn"),
+    },
+    base_prefab = "telebase",
+    build_name_override = "custom_telebase_chess",
+    init_fn = function(inst) telebase_init_fn(inst, "custom_telebase_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "TELEBASE", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_telebase_crystal",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_telebase_crystal.zip"),
@@ -13464,6 +14222,21 @@ table.insert(prefs, CreatePrefabSkin("custom_telebase_mystical",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "TELEBASE", "MYSTICAL", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_telestaff_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_telestaff_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_telestaff_chess.dyn"),
+    },
+    base_prefab = "telestaff",
+    build_name_override = "custom_telestaff_chess",
+    init_fn = function(inst) telestaff_init_fn(inst, "custom_telestaff_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "TELESTAFF", "CHESS", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -13556,6 +14329,21 @@ table.insert(prefs, CreatePrefabSkin("custom_tent_beach",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_tent_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_tent_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_tent_chess.dyn"),
+    },
+    base_prefab = "tent",
+    build_name_override = "custom_tent_chess",
+    init_fn = function(inst) tent_init_fn(inst, "custom_tent_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "TENT", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_tent_circus",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_tent_circus.zip"),
@@ -13596,6 +14384,36 @@ table.insert(prefs, CreatePrefabSkin("custom_tent_leaf",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "TENT", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_thurible_chess",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_thurible_chess.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_thurible_chess.dyn"),
+    },
+    base_prefab = "thurible",
+    build_name_override = "custom_thurible_chess",
+    init_fn = function(inst) thurible_init_fn(inst, "custom_thurible_chess") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "THURIBLE", "CHESS", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_thurible_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_thurible_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_thurible_shadow.dyn"),
+    },
+    base_prefab = "thurible",
+    build_name_override = "custom_thurible_shadow",
+    init_fn = function(inst) thurible_init_fn(inst, "custom_thurible_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "THURIBLE", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -14942,6 +15760,36 @@ table.insert(prefs, CreatePrefabSkin("custom_umbrella_spider",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_voidclothhat_ribbon",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_voidclothhat_ribbon.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_voidclothhat_ribbon.dyn"),
+    },
+    base_prefab = "voidclothhat",
+    build_name_override = "custom_voidclothhat_ribbon",
+    init_fn = function(inst) voidclothhat_init_fn(inst, "custom_voidclothhat_ribbon") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "VOIDCLOTHHAT", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_voidclothhat_spooky",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_voidclothhat_spooky.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_voidclothhat_spooky.dyn"),
+    },
+    base_prefab = "voidclothhat",
+    build_name_override = "custom_voidclothhat_spooky",
+    init_fn = function(inst) voidclothhat_init_fn(inst, "custom_voidclothhat_spooky") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "VOIDCLOTHHAT", "SHADOW", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_wagdrone_rolling_fancy",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wagdrone_rolling_fancy.zip"),
@@ -15025,6 +15873,21 @@ table.insert(prefs, CreatePrefabSkin("custom_walkingplank_pirate_skin",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "WALKINGPLANK", "PIRATE", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_walkingplank_shadow",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_boat_shadow.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_boat_shadow.dyn"),
+    },
+    base_prefab = "walkingplank",
+    build_name_override = "custom_boat_shadow",
+    init_fn = function(inst) walkingplank_init_fn(inst, "custom_boat_shadow") end,
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "WALKINGPLANK", "SHADOW", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -15552,6 +16415,22 @@ table.insert(prefs, CreatePrefabSkin("custom_walter_nature",{
     type = "base",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_walter_pirate",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_walter_pirate.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_walter_pirate.dyn"),
+    },
+    base_prefab = "walter",
+    build_name_override = "custom_walter_pirate",
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    share_bigportrait_name = "walter_pirate",
+    skin_tags = { "PIRATE", "BASE", "WALTER", },
+    skins = { ghost_skin = "ghost_walter", normal_skin = "custom_walter_pirate", },
+    type = "base",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_walter_rose",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_walter_rose.zip"),
@@ -15750,6 +16629,21 @@ table.insert(prefs, CreatePrefabSkin("custom_walterhat_nature",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "VARG", "WALTERHAT", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_walterhat_pirate",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_walterhat_pirate.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_walterhat_pirate.dyn"),
+    },
+    base_prefab = "walterhat",
+    build_name_override = "custom_walterhat_pirate",
+    init_fn = function(inst) walterhat_init_fn(inst, "custom_walterhat_pirate") end,
+    rarity = "Distinguished",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    skin_tags = { "PIRATE", "WALTERHAT", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -15978,6 +16872,29 @@ table.insert(prefs, CreatePrefabSkin("custom_wanda_nature",{
     type = "base",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_wanda_pirate",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_pirate.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_pirate.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_pirate_old.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_pirate_old.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_pirate_young.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_pirate_young.dyn"),
+    },
+    base_prefab = "wanda",
+    build_name_override = "custom_wanda_pirate",
+    feet_cuff_size = { custom_wanda_pirate_old = 1, custom_wanda_pirate = 1, custom_wanda_pirate_young = 1, },
+    has_alternate_for_body = { "custom_wanda_pirate_old", },
+    has_alternate_for_skirt = { "custom_wanda_pirate_old", },
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    share_bigportrait_name = "wanda_pirate",
+    skin_tags = { "PIRATE", "BASE", "WANDA", },
+    skins = { ghost_skin = "ghost_wanda_build", normal_skin = "custom_wanda_pirate", old_skin = "custom_wanda_pirate_old", young_skin = "custom_wanda_pirate_young", },
+    type = "base",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_wanda_rose",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_rose.zip"),
@@ -16047,6 +16964,52 @@ table.insert(prefs, CreatePrefabSkin("custom_wanda_steampunk",{
     type = "base",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_wanda_survivor",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_survivor.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_survivor.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_survivor_old.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_survivor_old.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_survivor_young.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_survivor_young.dyn"),
+    },
+    base_prefab = "wanda",
+    build_name_override = "custom_wanda_survivor",
+    feet_cuff_size = { custom_wanda_survivor = 1, custom_wanda_survivor_old = 1, custom_wanda_survivor_young = 1, },
+    has_alternate_for_body = { "custom_wanda_survivor_old", },
+    has_alternate_for_skirt = { "custom_wanda_survivor_old", },
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    share_bigportrait_name = "wanda_survivor",
+    skin_tags = { "SURVIVOR", "BASE", "WANDA", },
+    skins = { ghost_skin = "ghost_wanda_build", normal_skin = "custom_wanda_survivor", old_skin = "custom_wanda_survivor_old", young_skin = "custom_wanda_survivor_young", },
+    type = "base",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_wanda_victorian",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_victorian.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_victorian.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_victorian_old.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_victorian_old.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_victorian_young.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_victorian_young.dyn"),
+    },
+    base_prefab = "wanda",
+    build_name_override = "custom_wanda_victorian",
+    feet_cuff_size = { custom_wanda_victorian_old = 1, custom_wanda_victorian_young = 1, custom_wanda_victorian = 1, },
+    has_alternate_for_body = { "custom_wanda_victorian_old", },
+    has_alternate_for_skirt = { "custom_wanda_victorian_old", },
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    share_bigportrait_name = "wanda_victorian",
+    skin_tags = { "VICTORIAN", "BASE", "WANDA", },
+    skins = { ghost_skin = "ghost_wanda_build", normal_skin = "custom_wanda_victorian", old_skin = "custom_wanda_victorian_old", young_skin = "custom_wanda_victorian_young", },
+    type = "base",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_wanda_western",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_western.zip"),
@@ -16067,6 +17030,29 @@ table.insert(prefs, CreatePrefabSkin("custom_wanda_western",{
     share_bigportrait_name = "wanda_western",
     skin_tags = { "WESTERN", "BASE", "WANDA", },
     skins = { ghost_skin = "ghost_wanda_build" , normal_skin = "custom_wanda_western" , old_skin = "custom_wanda_western_old" , young_skin = "custom_wanda_western_young" , },
+    type = "base",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_wanda_whiterabbit",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_whiterabbit.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_whiterabbit.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_whiterabbit_old.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_whiterabbit_old.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wanda_whiterabbit_young.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wanda_whiterabbit_young.dyn"),
+    },
+    base_prefab = "wanda",
+    build_name_override = "custom_wanda_whiterabbit",
+    feet_cuff_size = { custom_wanda_whiterabbit = 1, custom_wanda_whiterabbit_young = 1, custom_wanda_whiterabbit_old = 1, },
+    has_alternate_for_body = { "custom_wanda_whiterabbit_old", },
+    has_alternate_for_skirt = { "custom_wanda_whiterabbit_old", },
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    share_bigportrait_name = "wanda_whiterabbit",
+    skin_tags = { "HALLOWED", "BASE", "WANDA", },
+    skins = { ghost_skin = "ghost_wanda_build", normal_skin = "custom_wanda_whiterabbit", old_skin = "custom_wanda_whiterabbit_old", young_skin = "custom_wanda_whiterabbit_young", },
     type = "base",
 }))
 
@@ -16149,6 +17135,20 @@ table.insert(prefs, CreatePrefabSkin("custom_wardrobe_heart",{
     rarity_modifier = "Woven",
     release_group = groupid,
     skin_tags = { "WARDROBE", "YOTP", "CRAFTABLE", },
+    type = "item",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_wardrobe_insect",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wardrobe_insect.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wardrobe_insect.dyn"),
+    },
+    base_prefab = "wardrobe",
+    build_name_override = "custom_wardrobe_insect",
+    init_fn = function(inst) wardrobe_init_fn(inst, "custom_wardrobe_insect") end,
+    rarity = "Loyal",
+    release_group = groupid,
+    skin_tags = { "WARDROBE", "INSECT", "CRAFTABLE", },
     type = "item",
 }))
 
@@ -19867,6 +20867,20 @@ table.insert(prefs, CreatePrefabSkin("custom_winonabattery_low_spike",{
     type = "item",
 }))
 
+table.insert(prefs, CreatePrefabSkin("custom_winterhat_bearger",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_winterhat_bearger.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_winterhat_bearger.dyn"),
+    },
+    base_prefab = "winterhat",
+    build_name_override = "custom_winterhat_bearger",
+    init_fn = function(inst) winterhat_init_fn(inst, "custom_winterhat_bearger") end,
+    rarity = "ProofOfPurchase",
+    release_group = groupid,
+    skin_tags = { "WINTERHAT", "CRAFTABLE", },
+    type = "item",
+}))
+
 table.insert(prefs, CreatePrefabSkin("custom_winterhat_black_davys",{
     assets = {
         Asset("DYNAMIC_ANIM", "anim/dynamic/custom_winterhat_black_davys.zip"),
@@ -21411,6 +22425,31 @@ table.insert(prefs, CreatePrefabSkin("custom_wormwood_nature",{
     share_bigportrait_name = "wormwood_nature",
     skin_tags = { "VARG", "BASE", "WORMWOOD", },
     skins = { ghost_skin = "custom_ghost_wormwood_nature" , normal_skin = "custom_wormwood_nature" , stage_2 = "custom_wormwood_nature_stage2" , stage_3 = "custom_wormwood_nature_stage3" , stage_4 = "custom_wormwood_nature_stage4" , },
+    type = "base",
+}))
+
+table.insert(prefs, CreatePrefabSkin("custom_wormwood_pirate",{
+    assets = {
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_ghost_wormwood_pirate.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_ghost_wormwood_pirate.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wormwood_pirate.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wormwood_pirate.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wormwood_pirate_stage2.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wormwood_pirate_stage2.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wormwood_pirate_stage3.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wormwood_pirate_stage3.dyn"),
+        Asset("DYNAMIC_ANIM", "anim/dynamic/custom_wormwood_pirate_stage4.zip"),
+        Asset("PKGREF", "anim/dynamic/custom_wormwood_pirate_stage4.dyn"),
+    },
+    base_prefab = "wormwood",
+    build_name_override = "custom_wormwood_pirate",
+    has_alternate_for_body = { "custom_wormwood_pirate", "custom_wormwood_pirate_stage2", "custom_wormwood_pirate_stage3", "custom_wormwood_pirate_stage4", },
+    rarity = "Elegant",
+    rarity_modifier = "Woven",
+    release_group = groupid,
+    share_bigportrait_name = "wormwood_pirate",
+    skin_tags = { "BASE", "WORMWOOD", "PIRATE", },
+    skins = { ghost_skin = "custom_ghost_wormwood_pirate", normal_skin = "custom_wormwood_pirate", stage_2 = "custom_wormwood_pirate_stage2", stage_3 = "custom_wormwood_pirate_stage3", stage_4 = "custom_wormwood_pirate_stage4", },
     type = "base",
 }))
 

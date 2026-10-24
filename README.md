@@ -66,9 +66,10 @@
 在仓库根目录运行：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\compare_missing_skins.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate_skin_update.ps1
 ```
+
+统一校验包含名称覆盖、完整皮肤定义、分类成员、服饰渲染字段、资源引用、内部 build 名和 Git 暂存前检查。服饰注册器的字段传递及辅助函数变更仍需代码审查。
 
 完整的皮肤同步、资源处理和验证流程见 [AI_UPDATE_GUIDE.md](./AI_UPDATE_GUIDE.md)。
 

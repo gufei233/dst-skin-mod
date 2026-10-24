@@ -70,6 +70,7 @@ Tracked workflow files and helper scripts:
 - `tools\compare_missing_skins.ps1`
 - `tools\compare_skin_definitions.ps1`
 - `tools\compare_skin_categories.ps1`
+- `tools\compare_clothing_definitions.ps1`
 - `tools\patch_build_name.py`
 - `tools\validate_skin_update.ps1`
 
@@ -158,16 +159,16 @@ Almost every `.dyn` has a matching `.zip` of the same name. A small number of `.
 
 ## Current Known Diff State
 
-Last checked: 2026-10-04
+Last checked: 2026-10-24
 
-- official prefab skin count (normalized): `1737`
-- mod prefab skin count (normalized): `1737`
-- official clothing key count: `1136`
-- mod clothing key count (normalized): `1133`
-- official `scripts.zip` timestamp: `2026-10-04 15:29:50`
-- current update release group: `185`
+- official prefab skin count (normalized): `1803`
+- mod prefab skin count (normalized): `1803`
+- official clothing key count: `1152`
+- mod clothing key count (normalized): `1149`
+- official `scripts.zip` timestamp: `2026-10-23 21:22:24`
+- current update release group: `186`
 - `skin_sound` coverage (official / mirror / custom): `25 / 25 / 25`
-- latest check result: added `wagdrone_rolling_fire`; no clothing delta, no changed existing definitions
+- latest check result: added 66 prefab skins and 16 clothing skins; synchronized `coldfirepit_an`, eight existing clothing definitions and their changed assets, relevant helpers, and Wanda old-form clothing registration; version `V6.5.0`
 
 From `compare_missing_skins.ps1` normalized-name comparison:
 
@@ -194,6 +195,7 @@ The static count gap between mirror and custom layers does not automatically mea
 - For coverage checks, trust the normalized diff tooling over raw `CreatePrefabSkin(...)` counts. Raw counts can drift because of mirror/custom structure and historical duplicate blocks.
 - When converting between official and custom-prefixed names, use the helper methods already used by `skinloader` (`start_with_that_prefix()` / `trip_that_prefix()`) rather than manual substring logic. Manual slicing previously caused broken string fallback lookups.
 - The field comparisons in `tools\validate_skin_update.ps1` and `tools\compare_skin_definitions.ps1` only diff the fields named in their `$semanticFields` array, so a field that official defines and the mod omits entirely stays invisible until something looks for it by name. That is how the `skin_sound` omission on `wx78_scanner_catcoon` and `wx78_scanner_catcoon_item` survived several update cycles: `skin_sound` was not in the list. Both tools now list it, and `tools\compare_skin_definitions.ps1` additionally diffs the complete top-level field-name sets for exactly this reason. When official adds a behaviour-bearing field, add it to `$semanticFields` in both tools.
+- The prefab comparison tools do not compare clothing field values. `tools/compare_clothing_definitions.ps1` compares all official clothing rendering fields with the active custom entries, including existing outfits. `skinloader/skinloader.lua` forwards clothing fields individually in `registerClothing`, so required fields must also be forwarded there; this still needs code review. The October 2026 update added forwarding for `symbol_overrides_old`; copying that field into `clothing_curios.lua` alone would not make Wanda's old-form overrides work.
 
 ## Standard Workflow: Check Whether Official Skin Data Updated
 
@@ -255,6 +257,8 @@ Official updates can change an existing skin without adding a new ID. Compare th
 - `skins` and variant mappings
 - `skin_sound`
 - helper functions in `scripts/prefabskin.lua`
+
+Run `tools/compare_clothing_definitions.ps1` to compare existing clothing rendering fields in `scripts/clothing_curios.lua` against official `scripts/clothing.lua`, allowing the intentional custom assets/build names, affinity, inventory rarity metadata, and release group differences. Review changed `symbol_overrides`, `symbol_overrides_by_character`, and `symbol_hides`, and compare the affected official animation files with their custom copies. Clothing names alone cannot reveal a rendering update to an existing outfit.
 
 Run `tools\compare_skin_definitions.ps1` first: it compares every official definition, reports value mismatches for the tracked fields, and separately diffs the complete top-level field-name sets so a field that official has and the mirror omits entirely is still caught. No tracked list is complete, so the field-name-set check is not optional. Then run `tools\compare_skin_categories.ps1` for membership moves.
 
@@ -430,6 +434,7 @@ Typical important fields:
 - `build_name_override`
 - `symbol_overrides_skinny`
 - `symbol_overrides_mighty`
+- `symbol_overrides_old`
 - `symbol_overrides_stage2`
 - `symbol_overrides_stage3`
 - `symbol_overrides_stage4`
@@ -472,6 +477,8 @@ Many `_p` clothing variants do not have their own assets. They often reuse a `_d
 ### Step 6: Verify symbol-related fields carefully
 
 Most clothing rendering problems come from incomplete or incorrect symbol fields.
+
+Confirm that `registerClothing` in `skinloader/skinloader.lua` actually forwards every required field. For character outfits, preserve the local `affinity` convention so custom clothing is associated with the correct character.
 
 ## How To Decide Whether You Need To Patch `build.bin`
 
@@ -590,7 +597,7 @@ For each new name, determine:
 ### Phase 5: Re-verify
 
 1. run `tools\validate_skin_update.ps1` with the touched official skin IDs
-2. run `tools\compare_skin_definitions.ps1` and `tools\compare_skin_categories.ps1`; both must end in `DEFINITIONS_OK` / `CATEGORIES_OK`
+2. confirm the unified validator's included comparisons end in `DEFINITIONS_OK`, `CATEGORIES_OK`, and `CLOTHING_OK`; run the individual tools only when diagnosing differences
 3. confirm normalized prefab coverage is complete and the five clothing structural keys are unchanged
 4. confirm `prefabskins.lua` table structure is valid
 5. confirm there are no duplicates outside the documented historical baseline
@@ -604,7 +611,11 @@ For each new name, determine:
 3. Run `git diff --check` and inspect `git status --short`.
 4. Stage only the intended public mod files and assets.
 5. Run `git diff --cached --name-only` before committing. Confirm that ignored local notes and temporary outputs are absent. Tracked workflow files are allowed only when intentionally updated.
-6. Re-run the validator after staging; it fails if a known ignored local note is staged.
+6. Re-run the validator after staging; it checks both `git diff --check` and `git diff --cached --check`, and fails if a known ignored local note is staged.
+
+### Phase 7: Clean up completed update scratch files
+
+After the update is accepted, inspect `_tmp` and remove the disposable extracted official files, copied source zips, one-off editing scripts and logs. The completed update record belongs in this guide; reusable comparison and patch tools belong in `tools`. Remove generated Python caches and obsolete test placeholders as well. Local notes and older analysis datasets are separate from update scratch files and should be retained unless explicitly selected for removal.
 
 ## What To Do When Official Adds Only One Missing Name
 
@@ -638,7 +649,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\compare_skin_definit
 # Category-map comparison (finds a skin moved between categories, or a missing category)
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\compare_skin_categories.ps1
 
-# Run all local validation checks and show official reverse references
+# Clothing rendering fields, including changed existing outfits
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\compare_clothing_definitions.ps1
+
+# Run all comparisons and local validation checks, and show official reverse references
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\validate_skin_update.ps1 -SkinId hat_ice_pengulls
 
 # Patch a copied .zip so its internal build name matches the custom_ runtime build
@@ -654,6 +668,7 @@ Get-Content -Raw .\skinloader\skinloader.lua
 
 # Final Git preflight
 git diff --check
+git diff --cached --check
 git status --short
 git diff --cached --name-only
 ```
@@ -735,9 +750,9 @@ Use this before declaring an update finished:
 7. Every copied `.zip` that was patched now reports the expected `custom_` internal build name.
 8. If the update involved reuse variants (`_p`, item, builder, scanner/drone helpers, resurrected variants), `build_name_override`, `granted_items`, and `init_fn` still match the neighboring project pattern and the official behavior shape.
 9. `modinfo.lua` uses the intended `V<major>.<minor>.<patch>` version and was bumped after the final scope was established.
-10. `git diff --check` passes, the staged path list contains only intended public files, and no ignored local note is staged.
+10. Both `git diff --check` and `git diff --cached --check` pass, the staged path list contains only intended public files, and no ignored local note is staged.
 11. `tools\validate_skin_update.ps1` ends with `VALIDATION_OK`.
-12. `tools\compare_skin_definitions.ps1` ends with `DEFINITIONS_OK` (name coverage, tracked field values, complete field-name sets, custom-layer `skin_sound` coverage) and `tools\compare_skin_categories.ps1` ends with `CATEGORIES_OK`.
+12. The unified validator includes `tools\compare_skin_definitions.ps1` (`DEFINITIONS_OK`: name coverage, tracked field values, complete field-name sets, custom-layer `skin_sound` coverage), `tools\compare_skin_categories.ps1` (`CATEGORIES_OK`) and `tools\compare_clothing_definitions.ps1` (`CLOTHING_OK`).
 
 ## Final Guidance
 
@@ -1094,3 +1109,72 @@ Verification after the repair:
 - `tools\compare_skin_definitions.ps1`: `DEFINITIONS_OK`
 - `tools\compare_skin_categories.ps1`: `CATEGORIES_OK`
 - unified validator: `VALIDATION_OK`
+
+### 2026-10-24: Added release group 186 skins and synchronized existing clothing
+
+Official update source:
+
+- scripts.zip: 56,553,298 bytes, timestamp 2026-10-23 21:22:24
+- anim_dynamic.zip: 17,292,074 bytes, timestamp 2026-10-23 21:22:24
+
+Normalized diff before update:
+
+- OFFICIAL_PREFAB_SKINS=1803
+- MOD_PREFAB_SKINS_NORMALIZED=1737
+- MISSING_PREFAB_SKINS=66
+- OFFICIAL_CLOTHING_KEYS=1152
+- MOD_CLOTHING_KEYS_NORMALIZED=1133
+- MISSING_CLOTHING_KEYS=21 (16 real outfits plus the five structural constants)
+
+Added 66 prefab definitions to both the official mirror and the active custom layer:
+
+- Shadow equipment: six amulets, two voidcloth armours, beargervest, boat and boat item, walking plank, firesuppressor, hivehat, krampus sack, mast and mast item, piggyback, steering wheel and its item, thurible, and two voidcloth hats.
+- Chess equipment and structures: ruins armour, cane, both firepits, six dock woodposts and their six item variants, endtable, fire/ice/green/orange/star/moon staffs, gemsocket, both research labs, ruins bat, ruins hat, sculpting table, spear, telebase, telestaff, tent, and thurible.
+- Character skins: `walter_pirate`, `wanda_pirate`, `wanda_survivor`, `wanda_victorian`, `wanda_whiterabbit`, and `wormwood_pirate`.
+- Other items: `walterhat_pirate`, `wardrobe_insect`, and `winterhat_bearger`.
+
+Added 16 clothing entries:
+
+- `body_walter_pirate`, `feet_walter_pirate`, `legs_walter_pirate`
+- `body_wanda_pirate`, `feet_wanda_pirate`, `hand_wanda_pirate`
+- `body_wanda_survivor`, `feet_wanda_survivor`, `hand_wanda_survivor`
+- `body_wanda_victorian`, `feet_wanda_victorian`, `hand_wanda_victorian`
+- `body_wanda_whiterabbit`, `feet_wanda_whiterabbit`
+- `body_wormwood_pirate`, `hand_wormwood_pirate`
+
+Existing definitions and runtime adaptations:
+
+1. Updated `coldfirepit_an.init_fn` in both layers to pass the official `Vector3(0, 0, 0)` offset. The new chess firepits use `Vector3(0, -30, 0)`.
+2. Compared new IDs against every Lua source in official scripts.zip. Skin-definition grants connect the new boat/walking plank, cane/orange staff, spear/fire and ice staffs, and star/moon staff entries. Those custom-layer references use custom IDs; the `cane_chess_fx` prefab references keep their official names. No existing prefab definition other than `coldfirepit_an` changed among the tracked fields.
+3. Preserved the shared builds for boat, mast, steering wheel, dock item variants, gemsocket, moonstaff and walking plank. Included all eight Wanda age builds, three Wormwood growth builds and the Wormwood pirate ghost build in addition to the new base builds. Walter and Wanda keep the official shared ghost builds; Wormwood uses the custom pirate ghost build. Wanda cuff-size maps use the custom runtime build keys.
+4. Added official thurible, voidcloth armour and voidcloth hat init/clear helpers. Synchronized cane trail placement, affinity and owner tracking. Also filled the existing waterballoon and Eets clear-helper omissions found in the full helper comparison; unrelated helpers for unsupported future equipment were left out.
+5. Added `symbol_overrides_old` forwarding to `skinloader/skinloader.lua` so Wanda's four new body outfits retain their official old-form symbol overrides. New clothing entries also declare their character affinity.
+6. Compared rendering fields for all existing clothing entries. Added official `symbol_hides = { "skirt", }` to the three `body_onepiece*_beach` and three `body_sailor*_beach` outfits. Updated `body_wathgrithr_ancient` and `hand_winona_20s` symbol lists and per-character overrides.
+
+Assets:
+
+- Added 82 `.dyn` / `.zip` pairs (164 files). Every new dynamic zip has its internal build name patched to the matching custom name.
+- Refreshed five existing `.dyn` files: the three onepiece beach outfits, `body_wathgrithr_ancient`, and `hand_winona_20s`.
+- Refreshed and patched two existing `.zip` files: `body_wathgrithr_ancient` and `hand_winona_20s`. The other affected clothing zips and `coldfirepit_an` assets already matched official content.
+
+Version: `V6.4.1` -> `V6.5.0`.
+
+Verification is static source/data and resource validation; no regression tests were written and no in-game rendering run was performed:
+
+- normalized prefab coverage: 1803 / 1803, missing 0
+- clothing residual: only the same five structural constants
+- tracked prefab fields and complete top-level field-name sets: all 1803 mirror definitions match official
+- category map: 372 / 372, no differences
+- clothing rendering field comparison: no differences after the eight existing definitions were synchronized
+- asset references: all 5292 references exist
+- internal dynamic zip build names: all 2646 match their filenames
+- duplicate prefab definitions: only the documented 16-name historical baseline
+- definition comparison: `DEFINITIONS_OK`; category comparison: `CATEGORIES_OK`
+- unified validator: `VALIDATION_OK`; Git whitespace preflight: passed
+
+Workflow follow-up before committing this batch:
+
+- Promoted the clothing rendering-field comparison to `tools/compare_clothing_definitions.ps1`. It compares all 1121 official clothing definitions and ignores only intentional inventory metadata and build remapping differences.
+- Included the prefab, category and clothing comparisons in `validate_skin_update.ps1`, making the README's single validation command cover all three. Helper logic and clothing field forwarding remain manual review steps.
+- Added staged whitespace validation: checking only `git diff --check` misses changes after they have been staged.
+- Added an explicit scratch cleanup phase; the temporary comparison scripts from the previous update are now superseded by tracked tools.

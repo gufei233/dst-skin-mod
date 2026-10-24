@@ -151,6 +151,7 @@ local function registerClothing(skin_id, data)
         rarity = data.rarity,
         symbol_overrides_skinny = data.symbol_overrides_skinny or nil,
         symbol_overrides_mighty = data.symbol_overrides_mighty or nil,
+        symbol_overrides_old = data.symbol_overrides_old or nil,
         symbol_overrides_stage2 = data.symbol_overrides_stage2 or nil,
         symbol_overrides_stage3 = data.symbol_overrides_stage3 or nil,
         symbol_overrides_stage4 = data.symbol_overrides_stage4 or nil,

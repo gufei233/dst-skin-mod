@@ -192,6 +192,15 @@ try {
         }
     }
 
+    Write-Output "`n== Full definition and category comparisons =="
+    foreach ($comparison in @('compare_skin_definitions.ps1', 'compare_skin_categories.ps1', 'compare_clothing_definitions.ps1')) {
+        $comparisonPath = Join-Path $PSScriptRoot $comparison
+        & powershell -NoProfile -ExecutionPolicy Bypass -File $comparisonPath -OfficialScriptsZip $OfficialScriptsZip -ModRoot $modRoot
+        if ($LASTEXITCODE -ne 0) {
+            Add-Failure "$comparison reported differences."
+        }
+    }
+
     Write-Output "`n== PREFAB_SKINS table structure =="
     $prefabSkinsPath = Join-Path $modRoot 'scripts\prefabskins.lua'
     $prefabLines = Get-Content -LiteralPath $prefabSkinsPath
@@ -407,13 +416,16 @@ try {
     $ErrorActionPreference = 'Continue'
     $diffCheck = @(git @gitSafeArgs diff --check 2>&1)
     $diffCheckExitCode = $LASTEXITCODE
+    $stagedDiffCheck = @(git @gitSafeArgs diff --cached --check 2>&1)
+    $stagedDiffCheckExitCode = $LASTEXITCODE
     $ErrorActionPreference = $previousErrorActionPreference
-    if ($diffCheckExitCode -ne 0) {
+    if ($diffCheckExitCode -ne 0 -or $stagedDiffCheckExitCode -ne 0) {
         $diffCheck | ForEach-Object { Write-Output $_ }
-        Add-Failure "git diff --check reported whitespace errors."
+        $stagedDiffCheck | ForEach-Object { Write-Output $_ }
+        Add-Failure "Git whitespace checks reported errors in unstaged or staged changes."
     }
     else {
-        Write-Output "PASS: git diff --check"
+        Write-Output "PASS: git diff --check and git diff --cached --check"
     }
 
     $stagedPaths = @(git @gitSafeArgs diff --cached --name-only)

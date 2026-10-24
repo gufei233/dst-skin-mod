@@ -756,6 +756,9 @@ lighter_clear_fn = function(inst) basic_clear_fn(inst, "lighter" ) end
 spear_init_fn = function(inst, build_name) basic_init_fn( inst, build_name, "swap_spear" ) end
 spear_clear_fn = function(inst) basic_clear_fn(inst, "swap_spear" ) end
 
+waterballoon_init_fn = function(inst, build_name) basic_init_fn( inst, build_name, "swap_waterballoon" ) end
+waterballoon_clear_fn = function(inst) basic_clear_fn(inst, "swap_waterballoon" ) end
+
 spear_wathgrithr_init_fn = function(inst, build_name) basic_init_fn( inst, build_name, "swap_spear_wathgrithr" ) end
 spear_wathgrithr_clear_fn = function(inst) basic_clear_fn(inst, "swap_spear_wathgrithr" ) end
 spear_wathgrithr_lightning_init_fn = function(inst, build_name) basic_init_fn( inst, build_name, "spear_wathgrithr_lightning" ) end
@@ -1693,6 +1696,25 @@ armor_lunarplant_husk_clear_fn = function(inst) basic_clear_fn(inst, "armor_luna
 wagdrone_rolling_init_fn = function(inst, build_name) basic_init_fn(inst, build_name, "wagdrone_rolling") end
 wagdrone_rolling_clear_fn = function(inst) basic_clear_fn(inst, "wagdrone_rolling") end
 
+thurible_init_fn = function(inst, build_name)
+    basic_init_fn(inst, build_name, "thurible")
+    if inst._body then
+        inst._body.AnimState:SetSkin(build_name, "thurible")
+    end
+end
+thurible_clear_fn = function(inst)
+    basic_clear_fn(inst, "thurible")
+    if inst._body then
+        inst._body.AnimState:SetBuild("thurible")
+    end
+end
+
+voidclothhat_init_fn = function(inst, build_name) basic_init_fn(inst, build_name, "hat_voidcloth") end
+voidclothhat_clear_fn = function(inst) basic_clear_fn(inst, "hat_voidcloth") end
+
+armor_voidcloth_init_fn = function(inst, build_name) basic_init_fn(inst, build_name, "armor_voidcloth") end
+armor_voidcloth_clear_fn = function(inst) basic_clear_fn(inst, "armor_voidcloth") end
+
 --------------------------------------------------------------------------
 --[[ rabbithouse skin functions ]]
 --------------------------------------------------------------------------
@@ -2457,6 +2479,14 @@ end
 function critter_eets_init_fn(inst, build_name)
     basic_init_fn(inst, build_name, "eets_basic")
 end
+function critter_eets_clear_fn(inst)
+    -- No default build fallback.
+    inst.persists = false
+    inst:DoStaticTaskInTime(0, inst.Remove)
+end
+function critter_eets_builder_clear_fn(inst)
+    inst.linked_skinname = nil
+end
 
 
 --------------------------------------------------------------------------
@@ -3035,7 +3065,7 @@ end
 --------------------------------------------------------------------------
 --[[ Cane skin functions ]]
 --------------------------------------------------------------------------
-local TRAIL_FLAGS = { "shadowtrail" }
+local TRAIL_FLAGS = { "shadowtrail", "canetrail" }
 local function cane_do_trail(inst)
     local owner = inst.components.inventoryitem:GetGrandOwner() or inst
     if not owner.entity:IsVisible() then
@@ -3053,18 +3083,42 @@ local function cane_do_trail(inst)
     local map = TheWorld.Map
     local offset = FindValidPositionByFan(
         math.random() * TWOPI,
-        (mounted and 1 or .5) + math.random() * .5,
+        (mounted and 1 or .5) + math.random() * .5, -- NOTES(JBK): Keep in sync with cane vfx radius checks. [CSTRC]
         4,
         function(offset)
             local pt = Vector3(x + offset.x, 0, z + offset.z)
             return map:IsPassableAtPoint(pt:Get())
                 and not map:IsPointNearHole(pt)
-                and #TheSim:FindEntities(pt.x, 0, pt.z, .7, TRAIL_FLAGS) <= 0
+                and #TheSim:FindEntities(pt.x, 0, pt.z, .7, nil, nil, TRAIL_FLAGS) <= 0
         end
     )
 
     if offset ~= nil then
-        SpawnPrefab(inst.trail_fx).Transform:SetPosition(x + offset.x, 0, z + offset.z)
+        local fx = SpawnPrefab(inst.trail_fx)
+        fx.Transform:SetPosition(x + offset.x, 0, z + offset.z)
+        if fx.SetOwnerAffinity then
+            local skilltreeowner = owner
+            if skilltreeowner.prefab == "wx78_backupbody_inventory" then
+                -- Hack to move the reference to the backupbody.
+                local parent = skilltreeowner.entity:GetParent()
+                if parent and parent.prefab == "wx78_backupbody" then
+                    skilltreeowner = parent
+                end
+            end
+            if skilltreeowner.wx78_classified then
+                skilltreeowner = skilltreeowner.wx78_classified:GetOwningPlayer() or skilltreeowner
+            end
+            if skilltreeowner.components.skilltreeupdater then
+                if skilltreeowner.components.skilltreeupdater:HasSkillTag("lunar_favor") then
+                    fx:SetOwnerAffinity("LUNAR")
+                elseif skilltreeowner.components.skilltreeupdater:HasSkillTag("shadow_favor") then
+                    fx:SetOwnerAffinity("SHADOW")
+                end
+            end
+        end
+        if fx.TrackOwnerAndCane then
+            fx:TrackOwnerAndCane(owner, inst)
+        end
     end
 end
 
