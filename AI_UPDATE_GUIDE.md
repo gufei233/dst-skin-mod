@@ -159,16 +159,16 @@ Almost every `.dyn` has a matching `.zip` of the same name. A small number of `.
 
 ## Current Known Diff State
 
-Last checked: 2026-10-24
+Last checked: 2026-11-27
 
-- official prefab skin count (normalized): `1803`
-- mod prefab skin count (normalized): `1803`
+- official prefab skin count (normalized): `1816`
+- mod prefab skin count (normalized): `1816`
 - official clothing key count: `1152`
 - mod clothing key count (normalized): `1149`
-- official `scripts.zip` timestamp: `2026-10-23 21:22:24`
-- current update release group: `186`
+- official `scripts.zip` timestamp: `2026-11-27 19:06:20`
+- current update release group: `187`
 - `skin_sound` coverage (official / mirror / custom): `25 / 25 / 25`
-- latest check result: added 66 prefab skins and 16 clothing skins; synchronized `coldfirepit_an`, eight existing clothing definitions and their changed assets, relevant helpers, and Wanda old-form clothing registration; version `V6.5.0`
+- latest check result: added 13 prefab skins (release groups 186/187) and 4 new categories; synchronized `endtable_chess.granted_items`, `scripts/prefabskin.lua` helpers, and 16 updated existing skin assets; version `V6.6.0`
 
 From `compare_missing_skins.ps1` normalized-name comparison:
 
@@ -1178,3 +1178,49 @@ Workflow follow-up before committing this batch:
 - Included the prefab, category and clothing comparisons in `validate_skin_update.ps1`, making the README's single validation command cover all three. Helper logic and clothing field forwarding remain manual review steps.
 - Added staged whitespace validation: checking only `git diff --check` misses changes after they have been staged.
 - Added an explicit scratch cleanup phase; the temporary comparison scripts from the previous update are now superseded by tracked tools.
+
+### 2026-11-27: Added release group 187 skins, `stagehand_chess`, and refreshed existing assets
+
+Official update source:
+
+- `scripts.zip`: 57,421,257 bytes, timestamp `2026-11-27 19:06:20`
+- `anim_dynamic.zip`: 17,355,834 bytes, timestamp `2026-11-27 19:06:20`
+
+Normalized diff before update:
+
+- `OFFICIAL_PREFAB_SKINS=1816`
+- `MOD_PREFAB_SKINS_NORMALIZED=1803`
+- `MISSING_PREFAB_SKINS=13`
+- `OFFICIAL_CLOTHING_KEYS=1152`
+- `MOD_CLOTHING_KEYS_NORMALIZED=1149`
+- `MISSING_CLOTHING_KEYS=5` (only the five structural constants; clothing rendering fields unchanged)
+
+Added 13 prefab definitions to both the official mirror (`scripts/prefabs/skinprefabs.lua`) and the active custom layer (`scripts/prefabs/kleiskinprefabs.lua`), and updated `scripts/prefabskins.lua` (including 4 new categories: `armor_rocky`, `bat_bosscorpsehat`, `king_cane`, `queen_torch`):
+
+- New equipment categories (4, release group 187): `armor_rocky_spikey`, `hatbat_bosscorpse_vampire`, `king_cane_scorpion`, `queen_torch_lotus`
+- Hallowed structures and items (7, release group 187): `fence_hallowed`, `fence_hallowed_item`, `fence_gate_hallowed`, `fencegate_hallowed_item`, `pighouse_hallowed`, `wall_hay_hallowed`, `wall_hay_halloweditem`
+- Firepit (1, release group 187): `firepit_baker` (uses `Vector3(0, -30, 0)` in `firepit_init_fn`)
+- Chess stagehand (1, release group 186): `stagehand_chess` (reuses `endtable_chess` build)
+
+Existing definitions and helper updates:
+
+1. Updated `endtable_chess` in both layers to add `granted_items = { "stagehand_chess", }` (custom layer: `{ "custom_stagehand_chess", }`).
+2. Added the 4 official init/clear helper pairs (`armor_rocky`, `bat_bosscorpsehat`, `king_cane`, `queen_torch`) to `scripts/prefabskin.lua`, and synchronized the official `waterballoon_init_fn` / `waterballoon_clear_fn` base build fix (`"swap_waterballoon"` -> `"waterballoon"`). Verified `king_cane_init_fn` gem icon naming (`build_name .. "_" .. inst.gem`) works with `skinloader.lua`'s `inv_replica.SetImage` prefix stripping.
+
+Assets:
+
+- Added 9 new `.dyn` / `.zip` pairs (18 files): `armor_rocky_spikey`, `fence_gate_hallowed`, `fence_hallowed`, `firepit_baker`, `hatbat_bosscorpse_vampire`, `king_cane_scorpion`, `pighouse_hallowed`, `queen_torch_lotus`, `wall_hay_hallowed`. Every new `.zip` had its internal `build.bin` patched to the matching `custom_` name.
+- Refreshed 16 existing skins whose official dynamic assets changed after 2026-10-23: both `.dyn` and patched `.zip` for `body_wormwood_pirate`, `tent_chess`, `researchlab_chess`, `reskin_tool_bouquet`, `reskin_tool_brush`, `reskin_tool_toilet`, `reskin_tool_wand`, `wanda_western`, `wanda_western_old`, `wanda_western_young`, `decor_phonograph_cawnival`, `decor_phonograph_fantasy`, `decor_phonograph_handmade`, `decor_phonograph_rose` (14 pairs); patched `.zip` only for `decor_phonograph_hallowed` and `decor_phonograph_western` (whose `.dyn` files were already byte-identical).
+
+Version: `V6.5.0` -> `V6.6.0`.
+
+Verification (static source/data and asset validation; no in-game run performed):
+
+- normalized prefab coverage: 1816 / 1816, missing 0
+- clothing residual: only the same five structural constants; clothing rendering fields: 1121 / 1121, `CLOTHING_OK`
+- tracked prefab fields and complete top-level field-name sets: all 1816 mirror definitions match official; `skin_sound`: 25 / 25 / 25; `DEFINITIONS_OK`
+- category map: 376 / 376, `CATEGORIES_OK`
+- asset references: all 5310 references exist
+- internal dynamic zip build names: all 2655 match their filenames
+- duplicate prefab definitions: only the documented 16-name historical baseline
+- unified validator: `VALIDATION_OK`; Git unstaged and staged whitespace preflight: passed

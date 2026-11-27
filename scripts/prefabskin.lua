@@ -756,8 +756,8 @@ lighter_clear_fn = function(inst) basic_clear_fn(inst, "lighter" ) end
 spear_init_fn = function(inst, build_name) basic_init_fn( inst, build_name, "swap_spear" ) end
 spear_clear_fn = function(inst) basic_clear_fn(inst, "swap_spear" ) end
 
-waterballoon_init_fn = function(inst, build_name) basic_init_fn( inst, build_name, "swap_waterballoon" ) end
-waterballoon_clear_fn = function(inst) basic_clear_fn(inst, "swap_waterballoon" ) end
+waterballoon_init_fn = function(inst, build_name) basic_init_fn( inst, build_name, "waterballoon" ) end
+waterballoon_clear_fn = function(inst) basic_clear_fn(inst, "waterballoon" ) end
 
 spear_wathgrithr_init_fn = function(inst, build_name) basic_init_fn( inst, build_name, "swap_spear_wathgrithr" ) end
 spear_wathgrithr_clear_fn = function(inst) basic_clear_fn(inst, "swap_spear_wathgrithr" ) end
@@ -1714,6 +1714,40 @@ voidclothhat_clear_fn = function(inst) basic_clear_fn(inst, "hat_voidcloth") end
 
 armor_voidcloth_init_fn = function(inst, build_name) basic_init_fn(inst, build_name, "armor_voidcloth") end
 armor_voidcloth_clear_fn = function(inst) basic_clear_fn(inst, "armor_voidcloth") end
+
+armor_rocky_init_fn = function(inst, build_name) basic_init_fn(inst, build_name, "armor_rocky") end
+armor_rocky_clear_fn = function(inst) basic_clear_fn(inst, "armor_rocky") end
+
+bat_bosscorpsehat_init_fn = function(inst, build_name) basic_init_fn(inst, build_name, "hat_bat_bosscorpse") end
+bat_bosscorpsehat_clear_fn = function(inst) basic_clear_fn(inst, "hat_bat_bosscorpse") end
+
+king_cane_init_fn = function(inst, build_name)
+    basic_init_fn(inst, build_name, "king_cane")
+    if inst.fx then
+        inst.fx.AnimState:OverrideItemSkinSymbol("swap_king_cane_art", build_name, "swap_king_cane_art", inst.GUID, "king_cane")
+        inst.fx.AnimState:OverrideItemSkinSymbol("king_cane01", build_name, "king_cane01", inst.GUID, "king_cane")
+    end
+    if inst.gem then
+        inst.components.inventoryitem:ChangeImageName(build_name .. "_" .. inst.gem)
+    else
+        inst.components.inventoryitem:ChangeImageName(build_name)
+    end
+end
+king_cane_clear_fn = function(inst)
+    basic_clear_fn(inst, "king_cane")
+    if inst.fx then
+        inst.fx.AnimState:ClearOverrideSymbol("swap_king_cane_art")
+        inst.fx.AnimState:ClearOverrideSymbol("king_cane01")
+    end
+    if inst.gem then
+        inst.components.inventoryitem:ChangeImageName("king_cane_" .. inst.gem)
+    else
+        inst.components.inventoryitem:ChangeImageName("king_cane")
+    end
+end
+
+queen_torch_init_fn = function(inst, build_name) basic_init_fn(inst, build_name, "queen_torch") end
+queen_torch_clear_fn = function(inst) basic_clear_fn(inst, "queen_torch") end
 
 --------------------------------------------------------------------------
 --[[ rabbithouse skin functions ]]
