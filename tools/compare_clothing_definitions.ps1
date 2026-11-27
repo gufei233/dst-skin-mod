@@ -1,16 +1,19 @@
 [CmdletBinding()]
 param(
-    [string]$OfficialScriptsZip = "F:\SteamLibrary\steamapps\common\Don't Starve Together\data\databundles\scripts.zip",
+    [string]$OfficialScriptsZip = "",
     [string]$ModRoot = ""
 )
 
 # Compare all official clothing rendering fields with the active custom entries.
 # Assets, build remapping, affinity and inventory metadata intentionally differ.
+
 $ErrorActionPreference = "Stop"
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-if ([string]::IsNullOrWhiteSpace($ModRoot)) {
-    $ModRoot = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot '_skin_common.ps1')
+
+if ([string]::IsNullOrWhiteSpace($OfficialScriptsZip)) {
+    $OfficialScriptsZip = $script:DefaultOfficialScriptsZip
 }
+$ModRoot = Resolve-ModRoot -ModRoot $ModRoot -ToolsDir $PSScriptRoot
 
 function Get-ClothingBlocks {
     param([string]$Text, [string]$Prefix)
@@ -37,15 +40,7 @@ function Get-ClothingFields {
     return $fields
 }
 
-$archive = [IO.Compression.ZipFile]::OpenRead($OfficialScriptsZip)
-try {
-    $entry = $archive.GetEntry('scripts/clothing.lua')
-    $reader = [IO.StreamReader]::new($entry.Open())
-    try { $officialText = $reader.ReadToEnd() }
-    finally { $reader.Dispose() }
-}
-finally { $archive.Dispose() }
-
+$officialText = Get-ZipEntryText -ZipPath $OfficialScriptsZip -EntryPath 'scripts/clothing.lua'
 $officialBlocks = Get-ClothingBlocks -Text $officialText -Prefix ''
 $customText = Get-Content -LiteralPath (Join-Path $ModRoot 'scripts\clothing_curios.lua') -Raw
 $customBlocks = Get-ClothingBlocks -Text $customText -Prefix 'custom_'

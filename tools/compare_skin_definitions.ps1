@@ -1,132 +1,41 @@
 [CmdletBinding()]
 param(
-    [string]$OfficialScriptsZip = "F:\SteamLibrary\steamapps\common\Don't Starve Together\data\databundles\scripts.zip",
+    [string]$OfficialScriptsZip = "",
     [string]$ModRoot = ""
 )
 
-# Full-definition comparison between official `scripts/prefabs/skinprefabs.lua` and the
-# mod mirror `scripts/prefabs/skinprefabs.lua`.
+# Full-definition comparison between official `scripts/prefabs/skinprefabs.lua`, the mod
+# mirror `scripts/prefabs/skinprefabs.lua`, the active custom layer
+# `scripts/prefabs/kleiskinprefabs.lua`, and helper functions in `scripts/prefabskin.lua`.
 #
-# Unlike `validate_skin_update.ps1 -SkinId`, which only inspects the blocks touched by the
-# ids you name, this script compares every official definition. It reports three things:
-#
-#   1. name coverage      -- official names absent from the mirror, and mirror-only names
-#   2. tracked field values -- value mismatches for the behaviour-bearing fields
-#   3. field-name sets    -- blocks where official and mirror do not carry the same set of
-#                            top-level fields at all
-#
-# Check 3 exists because a value comparison can only see the fields it is told about: a
-# field that official has and the mirror omits entirely is invisible to check 2 unless it
-# happens to be listed in `$semanticFields`. That is exactly how the `skin_sound` omission
-# on `wx78_scanner_catcoon*` stayed hidden until it was looked for by name.
+# Checks:
+#   1. mirror name coverage        -- official names absent from mirror, and mirror-only names
+#   2. mirror tracked field values -- value mismatches for `$TrackedSemanticFields`
+#   3. mirror field-name sets      -- top-level fields present in only one side
+#   4. custom-layer coverage & field parity -- active `custom_` entries match official
+#      behaviour metadata (`base_prefab`, `type`, `rarity`, `rarity_modifier`, `skin_tags`,
+#      `granted_items`, `skin_sound`)
+#   5. `scripts/prefabskin.lua` helper coverage -- every `*_init_fn` referenced by prefab
+#      definitions exists in the mod's `scripts/prefabskin.lua`
 
 $ErrorActionPreference = "Stop"
-Add-Type -AssemblyName System.IO.Compression.FileSystem
+. (Join-Path $PSScriptRoot '_skin_common.ps1')
 
-if ([string]::IsNullOrWhiteSpace($ModRoot)) {
-    $ModRoot = Split-Path -Parent $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($OfficialScriptsZip)) {
+    $OfficialScriptsZip = $script:DefaultOfficialScriptsZip
 }
+$ModRoot = Resolve-ModRoot -ModRoot $ModRoot -ToolsDir $PSScriptRoot
 
-$semanticFields = @(
-    'base_prefab',
-    'type',
-    'rarity',
-    'rarity_modifier',
-    'build_name_override',
-    'normal_skin',
-    'ghost_skin',
-    'share_bigportrait_name',
-    'linked_skinname',
-    'granted_items',
-    'prefabs',
-    'fx_prefab',
-    'skin_tags',
-    'skin_sound',
-    'init_fn'
+$officialEntries = Get-ZipEntriesText -ZipPath $OfficialScriptsZip -EntryPaths @(
+    'scripts/prefabs/skinprefabs.lua',
+    'scripts/prefabskin.lua'
 )
+$officialText = $officialEntries['scripts/prefabs/skinprefabs.lua']
+$officialHelperText = $officialEntries['scripts/prefabskin.lua']
 
-function Get-ZipEntryText {
-    param(
-        [string]$ZipPath,
-        [string]$EntryPath
-    )
-
-    $archive = [IO.Compression.ZipFile]::OpenRead($ZipPath)
-    try {
-        $entry = $archive.Entries | Where-Object FullName -eq $EntryPath | Select-Object -First 1
-        if (-not $entry) {
-            throw "Zip entry not found: $EntryPath"
-        }
-
-        $reader = [IO.StreamReader]::new($entry.Open())
-        try {
-            $reader.ReadToEnd()
-        }
-        finally {
-            $reader.Dispose()
-        }
-    }
-    finally {
-        $archive.Dispose()
-    }
-}
-
-function Get-PrefabSkinBlockMap {
-    param([string]$Text)
-
-    $blocks = @{}
-    $pattern = '(?ms)table\.insert\(prefs,\s*CreatePrefabSkin\("(?<name>[^"]+)"\s*,.*?^\s*\}\)\)\s*$'
-    foreach ($match in [regex]::Matches($Text, $pattern)) {
-        # Keep the last definition because later duplicate entries are the runtime-relevant ones.
-        $blocks[$match.Groups['name'].Value] = $match.Value
-    }
-    $blocks
-}
-
-function Get-SkinFieldSignature {
-    param(
-        [string]$Block,
-        [string]$Field
-    )
-
-    $escapedField = [regex]::Escape($Field)
-    $singleLineTable = [regex]::Match($Block, "(?m)^\s*$escapedField\s*=\s*\{(?<value>[^\r\n}]*)\}")
-    if ($singleLineTable.Success) {
-        $values = [regex]::Matches($singleLineTable.Groups['value'].Value, '"([^"]+)"') |
-            ForEach-Object { $_.Groups[1].Value }
-        return ($values -join ',')
-    }
-
-    $multiLineTable = [regex]::Match($Block, "(?ms)^\s*$escapedField\s*=\s*\{(?<value>.*?)^\s*\},?\s*$")
-    if ($multiLineTable.Success) {
-        $values = [regex]::Matches($multiLineTable.Groups['value'].Value, '"([^"]+)"') |
-            ForEach-Object { $_.Groups[1].Value }
-        return ($values -join ',')
-    }
-
-    $lineValue = [regex]::Match($Block, "(?m)^\s*$escapedField\s*=\s*(?<value>.+?)\s*$")
-    if ($lineValue.Success) {
-        return ($lineValue.Groups['value'].Value -replace '\s+', ' ').Trim().TrimEnd(',')
-    }
-
-    '<absent>'
-}
-
-function Get-TopLevelFieldNames {
-    param([string]$Block)
-
-    @([regex]::Matches($Block, '(?m)^\t([A-Za-z_][A-Za-z0-9_]*)\s*=') |
-        ForEach-Object { $_.Groups[1].Value } |
-        Sort-Object -Unique)
-}
-
-if (-not (Test-Path -LiteralPath $OfficialScriptsZip)) {
-    throw "Official scripts.zip not found: $OfficialScriptsZip"
-}
-
-$officialText = Get-ZipEntryText -ZipPath $OfficialScriptsZip -EntryPath "scripts/prefabs/skinprefabs.lua"
 $mirrorText = Get-Content -LiteralPath (Join-Path $ModRoot 'scripts\prefabs\skinprefabs.lua') -Raw
 $customText = Get-Content -LiteralPath (Join-Path $ModRoot 'scripts\prefabs\kleiskinprefabs.lua') -Raw
+$modHelperText = Get-Content -LiteralPath (Join-Path $ModRoot 'scripts\prefabskin.lua') -Raw
 
 $officialBlocks = Get-PrefabSkinBlockMap -Text $officialText
 $mirrorBlocks = Get-PrefabSkinBlockMap -Text $mirrorText
@@ -136,8 +45,9 @@ $problems = [Collections.Generic.List[string]]::new()
 
 Write-Output ("OFFICIAL_BLOCKS=" + $officialBlocks.Count)
 Write-Output ("MIRROR_BLOCKS=" + $mirrorBlocks.Count)
+Write-Output ("CUSTOM_BLOCKS=" + $customBlocks.Count)
 
-Write-Output "`n== Name coverage =="
+Write-Output "`n== Name coverage (mirror) =="
 $missingFromMirror = @($officialBlocks.Keys | Where-Object { -not $mirrorBlocks.ContainsKey($_) } | Sort-Object)
 $mirrorOnly = @($mirrorBlocks.Keys | Where-Object { -not $officialBlocks.ContainsKey($_) } | Sort-Object)
 if ($missingFromMirror.Count -eq 0 -and $mirrorOnly.Count -eq 0) {
@@ -152,14 +62,14 @@ foreach ($name in $mirrorOnly) {
     Write-Output "FAIL: mirror-only skin name: $name"
 }
 
-Write-Output "`n== Tracked field values =="
+Write-Output "`n== Tracked field values (mirror) =="
 $fieldMismatches = 0
 foreach ($name in ($officialBlocks.Keys | Sort-Object)) {
     if (-not $mirrorBlocks.ContainsKey($name)) {
         continue
     }
 
-    foreach ($field in $semanticFields) {
+    foreach ($field in $script:TrackedSemanticFields) {
         $officialValue = Get-SkinFieldSignature -Block $officialBlocks[$name] -Field $field
         $mirrorValue = Get-SkinFieldSignature -Block $mirrorBlocks[$name] -Field $field
         if ($officialValue -ne $mirrorValue) {
@@ -172,10 +82,10 @@ foreach ($name in ($officialBlocks.Keys | Sort-Object)) {
     }
 }
 if ($fieldMismatches -eq 0) {
-    Write-Output "PASS: all $($semanticFields.Count) tracked fields match across $($officialBlocks.Count) definitions."
+    Write-Output "PASS: all $($script:TrackedSemanticFields.Count) tracked fields match across $($officialBlocks.Count) definitions."
 }
 
-Write-Output "`n== Complete field-name sets =="
+Write-Output "`n== Complete field-name sets (mirror) =="
 $fieldSetDiffs = [ordered]@{}
 foreach ($name in ($officialBlocks.Keys | Sort-Object)) {
     if (-not $mirrorBlocks.ContainsKey($name)) {
@@ -209,11 +119,64 @@ else {
     }
 }
 
+Write-Output "`n== Custom layer coverage and field parity =="
+$customMissing = [Collections.Generic.List[string]]::new()
+$customFieldMismatches = 0
+$strictCustomFields = @('type', 'rarity', 'rarity_modifier', 'skin_tags')
+
+foreach ($name in ($officialBlocks.Keys | Sort-Object)) {
+    $customName = "custom_$name"
+    if (-not $customBlocks.ContainsKey($customName)) {
+        if (-not (Test-IsExcludedFromCustomLayer $name)) {
+            $customMissing.Add($name)
+            $problems.Add("Official skin missing from active custom layer: $customName")
+            Write-Output "FAIL: missing active custom definition: $customName"
+        }
+        continue
+    }
+
+    $offBlock = $officialBlocks[$name]
+    $cusBlock = $customBlocks[$customName]
+
+    # base_prefab: allow intentional upgraded-chest remap used by prefabsPostInit/*.lua
+    $offBase = Get-SkinFieldSignature -Block $offBlock -Field 'base_prefab'
+    $cusBase = Get-SkinFieldSignature -Block $cusBlock -Field 'base_prefab'
+    $allowedUpgradedChest = (
+        ($name.StartsWith('dragonflychest_upgraded_') -and $offBase -eq '"dragonflychest"' -and $cusBase -eq '"chestupgrade_stacksize_taller_fx"') -or
+        ($name.StartsWith('treasurechest_upgraded_') -and $offBase -eq '"treasurechest"' -and $cusBase -eq '"chestupgrade_stacksize_fx"')
+    )
+    if ($offBase -ne $cusBase -and -not $allowedUpgradedChest) {
+        $customFieldMismatches++
+        $problems.Add("Custom field mismatch: $customName.base_prefab")
+        Write-Output "FAIL: $customName.base_prefab official=[$offBase] custom=[$cusBase]"
+    }
+
+    foreach ($field in $strictCustomFields) {
+        $offVal = Get-SkinFieldSignature -Block $offBlock -Field $field
+        $cusVal = Get-SkinFieldSignature -Block $cusBlock -Field $field
+        if ($offVal -ne $cusVal) {
+            $customFieldMismatches++
+            $problems.Add("Custom field mismatch: $customName.$field")
+            Write-Output "FAIL: $customName.$field official=[$offVal] custom=[$cusVal]"
+        }
+    }
+
+    if ($name -notin $script:KnownCustomGrantedItemsDiffs) {
+        $offGranted = Get-SkinFieldSignature -Block $offBlock -Field 'granted_items'
+        $cusGranted = Get-SkinFieldSignature -Block $cusBlock -Field 'granted_items' -StripCustomPrefix
+        if ($offGranted -ne $cusGranted) {
+            $customFieldMismatches++
+            $problems.Add("Custom field mismatch: $customName.granted_items")
+            Write-Output "FAIL: $customName.granted_items official=[$offGranted] custom(normalized)=[$cusGranted]"
+        }
+    }
+}
+
+if ($customMissing.Count -eq 0 -and $customFieldMismatches -eq 0) {
+    Write-Output "PASS: all $($customBlocks.Count) active custom entries match official coverage and tracked metadata."
+}
+
 Write-Output "`n== skin_sound coverage in the custom layer =="
-# A `skin_sound` on the mirror entry alone changes nothing at runtime: the custom layer is the
-# active definition layer, so the sound table has to be repeated on the matching `custom_`
-# entry or the sound is silently replaced by the default. Official `skin_sound` tables carry
-# sound event paths, not build names, so they are copied over unchanged.
 $officialWithSound = @($officialBlocks.Keys | Where-Object { $officialBlocks[$_] -match '(?m)^\tskin_sound\s*=' } | Sort-Object)
 $customMissingSound = @()
 $customNoCounterpart = @()
@@ -237,6 +200,34 @@ foreach ($name in $customMissingSound) {
 }
 foreach ($name in $customNoCounterpart) {
     Write-Output "WARN: $name declares skin_sound but has no custom_ entry."
+}
+
+Write-Output "`n== scripts/prefabskin.lua helper coverage =="
+$modDefinedHelpers = Get-DefinedLuaFunctions -Text $modHelperText
+$officialDefinedHelpers = Get-DefinedLuaFunctions -Text $officialHelperText
+
+$calledHelpers = [Collections.Generic.HashSet[string]]::new()
+foreach ($text in @($officialText, $customText)) {
+    foreach ($match in [regex]::Matches($text, '\b([A-Za-z_][A-Za-z0-9_]*_init_fn)\s*\(')) {
+        [void]$calledHelpers.Add($match.Groups[1].Value)
+    }
+}
+
+$missingCalledHelpers = @($calledHelpers | Where-Object { -not $modDefinedHelpers.Contains($_) } | Sort-Object)
+foreach ($helper in $missingCalledHelpers) {
+    $problems.Add("Missing init helper in scripts/prefabskin.lua: $helper")
+    Write-Output "FAIL: scripts/prefabskin.lua is missing referenced helper: $helper"
+}
+
+$missingOfficialHelpers = @($officialDefinedHelpers | Where-Object { -not $modDefinedHelpers.Contains($_) } | Sort-Object)
+foreach ($helper in $missingOfficialHelpers) {
+    if ($helper -notin $missingCalledHelpers) {
+        Write-Output "WARN: official scripts/prefabskin.lua defines helper absent from mod: $helper"
+    }
+}
+
+if ($missingCalledHelpers.Count -eq 0) {
+    Write-Output "PASS: all $($calledHelpers.Count) referenced *_init_fn helpers are defined in scripts/prefabskin.lua."
 }
 
 Write-Output "`n== Summary =="

@@ -1,49 +1,22 @@
 [CmdletBinding()]
 param(
-    [string]$OfficialScriptsZip = "F:\SteamLibrary\steamapps\common\Don't Starve Together\data\databundles\scripts.zip",
+    [string]$OfficialScriptsZip = "",
     [string]$ModRoot = ""
 )
 
 # Category-map comparison between official `scripts/prefabskins.lua` and the mod
 # `scripts/prefabskins.lua`.
 #
-# The name-coverage script only proves that every official skin exists somewhere in the mod.
-# It cannot see a skin that was moved between prefab categories, or a category the mod never
-# created, because those changes do not alter the set of skin names. This script compares the
-# category -> members mapping instead.
+# Name coverage alone cannot see a skin moved between prefab categories or a category
+# the mod never created. This script compares the category -> members mapping instead.
 
 $ErrorActionPreference = "Stop"
-Add-Type -AssemblyName System.IO.Compression.FileSystem
+. (Join-Path $PSScriptRoot '_skin_common.ps1')
 
-if ([string]::IsNullOrWhiteSpace($ModRoot)) {
-    $ModRoot = Split-Path -Parent $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($OfficialScriptsZip)) {
+    $OfficialScriptsZip = $script:DefaultOfficialScriptsZip
 }
-
-function Get-ZipEntryText {
-    param(
-        [string]$ZipPath,
-        [string]$EntryPath
-    )
-
-    $archive = [IO.Compression.ZipFile]::OpenRead($ZipPath)
-    try {
-        $entry = $archive.Entries | Where-Object FullName -eq $EntryPath | Select-Object -First 1
-        if (-not $entry) {
-            throw "Zip entry not found: $EntryPath"
-        }
-
-        $reader = [IO.StreamReader]::new($entry.Open())
-        try {
-            $reader.ReadToEnd()
-        }
-        finally {
-            $reader.Dispose()
-        }
-    }
-    finally {
-        $archive.Dispose()
-    }
-}
+$ModRoot = Resolve-ModRoot -ModRoot $ModRoot -ToolsDir $PSScriptRoot
 
 function Get-CategoryMap {
     param([string[]]$Lines)
@@ -89,11 +62,7 @@ function Get-CategoryMap {
         }
     }
 
-    $map
-}
-
-if (-not (Test-Path -LiteralPath $OfficialScriptsZip)) {
-    throw "Official scripts.zip not found: $OfficialScriptsZip"
+    return $map
 }
 
 $officialText = Get-ZipEntryText -ZipPath $OfficialScriptsZip -EntryPath "scripts/prefabskins.lua"

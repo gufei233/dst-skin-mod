@@ -1,13 +1,18 @@
 [CmdletBinding()]
 param(
     [string[]]$SkinId = @(),
-    [string]$OfficialScriptsZip = "F:\SteamLibrary\steamapps\common\Don't Starve Together\data\databundles\scripts.zip"
+    [string]$OfficialScriptsZip = "",
+    [string]$ModRoot = "",
+    [switch]$Fast
 )
 
 $ErrorActionPreference = "Stop"
-Add-Type -AssemblyName System.IO.Compression.FileSystem
+. (Join-Path $PSScriptRoot '_skin_common.ps1')
 
-$modRoot = Split-Path -Parent $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($OfficialScriptsZip)) {
+    $OfficialScriptsZip = $script:DefaultOfficialScriptsZip
+}
+$modRoot = Resolve-ModRoot -ModRoot $ModRoot -ToolsDir $PSScriptRoot
 $gitSafeArgs = @('-c', "safe.directory=$modRoot")
 $failures = [Collections.Generic.List[string]]::new()
 $warnings = [Collections.Generic.List[string]]::new()
@@ -25,81 +30,14 @@ function Add-Warning {
     Write-Output "WARN: $Message"
 }
 
-function Get-ZipEntryText {
-    param(
-        [string]$ZipPath,
-        [string]$EntryPath
-    )
-
-    $archive = [IO.Compression.ZipFile]::OpenRead($ZipPath)
-    try {
-        $entry = $archive.Entries | Where-Object FullName -eq $EntryPath | Select-Object -First 1
-        if (-not $entry) {
-            throw "Zip entry not found: $EntryPath"
-        }
-
-        $reader = [IO.StreamReader]::new($entry.Open())
-        try {
-            $reader.ReadToEnd()
-        }
-        finally {
-            $reader.Dispose()
-        }
-    }
-    finally {
-        $archive.Dispose()
-    }
-}
-
 function Get-DuplicateSkinNames {
     param([string]$Path)
 
     $text = Get-Content -LiteralPath $Path -Raw
     [regex]::Matches($text, 'CreatePrefabSkin\("([^"]+)"') |
-        ForEach-Object { $_.Groups[1].Value -replace '^custom_', '' } |
+        ForEach-Object { Remove-CustomPrefix $_.Groups[1].Value } |
         Group-Object |
         Where-Object Count -gt 1
-}
-
-function Get-PrefabSkinBlockMap {
-    param([string]$Text)
-
-    $blocks = @{}
-    $pattern = '(?ms)table\.insert\(prefs,\s*CreatePrefabSkin\("(?<name>[^"]+)"\s*,.*?^\s*\}\)\)\s*$'
-    foreach ($match in [regex]::Matches($Text, $pattern)) {
-        # Keep the last definition because later duplicate entries are the runtime-relevant ones.
-        $blocks[$match.Groups['name'].Value] = $match.Value
-    }
-    $blocks
-}
-
-function Get-SkinFieldSignature {
-    param(
-        [string]$Block,
-        [string]$Field
-    )
-
-    $escapedField = [regex]::Escape($Field)
-    $singleLineTable = [regex]::Match($Block, "(?m)^\s*$escapedField\s*=\s*\{(?<value>[^\r\n}]*)\}")
-    if ($singleLineTable.Success) {
-        $values = [regex]::Matches($singleLineTable.Groups['value'].Value, '"([^"]+)"') |
-            ForEach-Object { $_.Groups[1].Value }
-        return ($values -join ',')
-    }
-
-    $multiLineTable = [regex]::Match($Block, "(?ms)^\s*$escapedField\s*=\s*\{(?<value>.*?)^\s*\},?\s*$")
-    if ($multiLineTable.Success) {
-        $values = [regex]::Matches($multiLineTable.Groups['value'].Value, '"([^"]+)"') |
-            ForEach-Object { $_.Groups[1].Value }
-        return ($values -join ',')
-    }
-
-    $lineValue = [regex]::Match($Block, "(?m)^\s*$escapedField\s*=\s*(?<value>.+?)\s*$")
-    if ($lineValue.Success) {
-        return ($lineValue.Groups['value'].Value -replace '\s+', ' ').Trim().TrimEnd(',')
-    }
-
-    '<absent>'
 }
 
 function Get-DynamicAssetPaths {
@@ -158,7 +96,7 @@ function Get-BuildNameFromDynamicZip {
             throw "invalid build name length"
         }
 
-        [Text.Encoding]::ASCII.GetString($data, 0x14, $nameLength)
+        return [Text.Encoding]::ASCII.GetString($data, 0x14, $nameLength)
     }
     finally {
         $archive.Dispose()
@@ -181,11 +119,15 @@ try {
             Add-Failure "Normalized prefab coverage is not complete."
         }
 
+        if ($coverageText -notmatch 'MISSING_CUSTOM_PREFAB_SKINS=0(?:\r?\n|$)') {
+            Add-Failure "Active custom layer prefab coverage is not complete."
+        }
+
         if ($coverageText -notmatch 'MISSING_CLOTHING_KEYS=5(?:\r?\n|$)') {
             Add-Failure "Clothing residual count is not the expected five structural keys."
         }
 
-        foreach ($structuralKey in @('CLOTHING', 'CLOTHING_SFX', 'CLOTHING_SYMBOLS', 'footstep_layered', 'HIDE_SYMBOLS')) {
+        foreach ($structuralKey in $script:ExpectedStructuralClothingKeys) {
             if ($coverageText -notmatch "(?m)^- $([regex]::Escape($structuralKey))$") {
                 Add-Failure "Expected structural clothing key is absent: $structuralKey"
             }
@@ -224,39 +166,43 @@ try {
         Write-Output "PASS: prefabskin table starts are structurally valid."
     }
 
-    Write-Output "`n== Duplicate prefab definitions =="
-    $knownDuplicateNames = @(
-        'researchlab2_science_resurrected',
-        'wx78_ancient',
-        'wx78_dronezap_gothic',
-        'wx78_dronezap_gothic_overlay',
-        'wx78_dronezap_jewelbox',
-        'wx78_dronezap_jewelbox_overlay',
-        'wx78_dronezapremote_gothic',
-        'wx78_dronezapremote_jewelbox',
-        'wx78_moduleremover_gothic',
-        'wx78_moduleremover_jewelbox',
-        'wx78_scanner_gothic',
-        'wx78_scanner_gothic_item',
-        'wx78_scanner_jewelbox',
-        'wx78_scanner_jewelbox_item',
-        'wx78_scanner_succeeded_gothic',
-        'wx78_scanner_succeeded_jewelbox'
+    Write-Output "`n== Lua delimiter balance =="
+    $luaCheckFiles = @(
+        'modinfo.lua',
+        'scripts\prefabskin.lua',
+        'scripts\prefabskins.lua',
+        'scripts\prefabs\skinprefabs.lua',
+        'scripts\prefabs\kleiskinprefabs.lua',
+        'scripts\clothing_curios.lua'
     )
+    $unbalancedLua = 0
+    foreach ($relPath in $luaCheckFiles) {
+        $fullPath = Join-Path $modRoot $relPath
+        $balance = Test-LuaDelimiterBalance -Text (Read-Utf8Text -Path $fullPath)
+        if (-not $balance.IsBalanced) {
+            $unbalancedLua++
+            Add-Failure "Unbalanced Lua delimiters in ${relPath}: ()=$($balance.Parens), {}=$($balance.Braces), []=$($balance.Brackets)"
+        }
+    }
+    if ($unbalancedLua -eq 0) {
+        Write-Output "PASS: all $($luaCheckFiles.Count) core Lua files have balanced delimiters."
+    }
+
+    Write-Output "`n== Duplicate prefab definitions =="
     $prefabDefinitionFiles = @(
         (Join-Path $modRoot 'scripts\prefabs\skinprefabs.lua'),
         (Join-Path $modRoot 'scripts\prefabs\kleiskinprefabs.lua')
     )
     foreach ($path in $prefabDefinitionFiles) {
         $duplicates = @(Get-DuplicateSkinNames -Path $path)
-        $unexpected = @($duplicates | Where-Object { $_.Name -notin $knownDuplicateNames -or $_.Count -ne 2 })
+        $unexpected = @($duplicates | Where-Object { $_.Name -notin $script:KnownHistoricalDuplicateNames -or $_.Count -ne 2 })
         if ($unexpected.Count -gt 0) {
             foreach ($duplicate in $unexpected) {
                 Add-Failure "Unexpected duplicate in $([IO.Path]::GetFileName($path)): $($duplicate.Name) x$($duplicate.Count)"
             }
         }
 
-        $knownPresent = @($duplicates | Where-Object Name -in $knownDuplicateNames)
+        $knownPresent = @($duplicates | Where-Object Name -in $script:KnownHistoricalDuplicateNames)
         if ($knownPresent.Count -gt 0) {
             Add-Warning "$([IO.Path]::GetFileName($path)) retains $($knownPresent.Count) known historical duplicate names."
         }
@@ -285,6 +231,17 @@ try {
 
     Write-Output "`n== Dynamic zip build names =="
     $dynamicZipPaths = @(Get-DynamicAssetPaths -Paths $assetSourceFiles | Where-Object { $_.EndsWith('.zip') } | Sort-Object -Unique)
+    if ($Fast) {
+        $changedZips = @(git @gitSafeArgs status --porcelain -- anim/dynamic |
+            ForEach-Object {
+                if ($_.Length -gt 3) { $_.Substring(3).Trim().Trim('"') }
+            } |
+            Where-Object { $_ -and $_.EndsWith('.zip') } |
+            Sort-Object -Unique)
+        $dynamicZipPaths = @($changedZips)
+        Write-Output "Fast mode: validating $($dynamicZipPaths.Count) changed/untracked dynamic zip(s)."
+    }
+
     $badBuildNames = 0
     foreach ($assetPath in $dynamicZipPaths) {
         $resolvedPath = Join-Path $modRoot ($assetPath -replace '/', '\')
@@ -306,7 +263,12 @@ try {
         }
     }
     if ($badBuildNames -eq 0) {
-        Write-Output "PASS: all $($dynamicZipPaths.Count) dynamic zip build names match their filenames."
+        if ($Fast) {
+            Write-Output "PASS: all $($dynamicZipPaths.Count) changed dynamic zip build names match their filenames (run without -Fast before final staging)."
+        }
+        else {
+            Write-Output "PASS: all $($dynamicZipPaths.Count) dynamic zip build names match their filenames."
+        }
     }
 
     if ($SkinId.Count -gt 0) {
@@ -322,10 +284,7 @@ try {
                 'scripts/prefabskin.lua',
                 'scripts/skin_affinity_info.lua'
             )
-            $officialTexts = @{}
-            foreach ($entry in $officialEntries) {
-                $officialTexts[$entry] = Get-ZipEntryText -ZipPath $OfficialScriptsZip -EntryPath $entry
-            }
+            $officialTexts = Get-ZipEntriesText -ZipPath $OfficialScriptsZip -EntryPaths $officialEntries
 
             $officialBlocks = Get-PrefabSkinBlockMap -Text $officialTexts['scripts/prefabs/skinprefabs.lua']
             $mirrorText = Get-Content -LiteralPath (Join-Path $modRoot 'scripts\prefabs\skinprefabs.lua') -Raw
@@ -356,23 +315,6 @@ try {
             }
 
             Write-Output "`n== Referenced existing-definition fields =="
-            $semanticFields = @(
-                'base_prefab',
-                'type',
-                'rarity',
-                'rarity_modifier',
-                'build_name_override',
-                'normal_skin',
-                'ghost_skin',
-                'share_bigportrait_name',
-                'linked_skinname',
-                'granted_items',
-                'prefabs',
-                'fx_prefab',
-                'skin_tags',
-                'skin_sound',
-                'init_fn'
-            )
             foreach ($blockName in @($blocksToCompare) | Sort-Object) {
                 if (-not $mirrorBlocks.ContainsKey($blockName)) {
                     Add-Failure "Official referenced skin is missing from mirror block map: $blockName"
@@ -380,7 +322,7 @@ try {
                 }
 
                 $blockFailuresBefore = $failures.Count
-                foreach ($field in $semanticFields) {
+                foreach ($field in $script:TrackedSemanticFields) {
                     $officialValue = Get-SkinFieldSignature -Block $officialBlocks[$blockName] -Field $field
                     $mirrorValue = Get-SkinFieldSignature -Block $mirrorBlocks[$blockName] -Field $field
                     if ($officialValue -ne $mirrorValue) {
@@ -395,7 +337,7 @@ try {
     }
 
     Write-Output "`n== Version and Git preflight =="
-    $modInfoText = Get-Content -LiteralPath (Join-Path $modRoot 'modinfo.lua') -Raw
+    $modInfoText = Read-Utf8Text -Path (Join-Path $modRoot 'modinfo.lua')
     $versionMatch = [regex]::Match($modInfoText, '(?m)^version\s*=\s*"(V\d+\.\d+\.\d+)"\s*$')
     if (-not $versionMatch.Success) {
         Add-Failure "modinfo.lua version must use V<major>.<minor>.<patch>."
@@ -403,6 +345,18 @@ try {
     else {
         $currentVersion = $versionMatch.Groups[1].Value
         Write-Output "Current version: $currentVersion"
+
+        $readmePath = Join-Path $modRoot 'README.md'
+        if (Test-Path -LiteralPath $readmePath) {
+            $readmeText = Read-Utf8Text -Path $readmePath
+            $readmeVersionMatch = [regex]::Match($readmeText, '(V\d+\.\d+\.\d+)')
+            if ($readmeVersionMatch.Success -and $readmeVersionMatch.Groups[1].Value -ne $currentVersion) {
+                Add-Failure "README.md version ($($readmeVersionMatch.Groups[1].Value)) does not match modinfo.lua ($currentVersion)."
+            }
+            elseif ($readmeVersionMatch.Success) {
+                Write-Output "PASS: README.md version matches modinfo.lua ($currentVersion)."
+            }
+        }
 
         $headModInfo = git @gitSafeArgs show HEAD:modinfo.lua 2>$null
         $headVersionMatch = [regex]::Match(($headModInfo -join "`n"), '(?m)^version\s*=\s*"(V\d+\.\d+\.\d+)"\s*$')

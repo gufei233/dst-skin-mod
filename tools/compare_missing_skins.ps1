@@ -1,62 +1,25 @@
 [CmdletBinding()]
 param(
-    [string]$OfficialScriptsZip = "F:\SteamLibrary\steamapps\common\Don't Starve Together\data\databundles\scripts.zip",
+    [string]$OfficialScriptsZip = "",
     [string]$ModRoot = ""
 )
 
-Add-Type -AssemblyName System.IO.Compression.FileSystem
-
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot '_skin_common.ps1')
 
-if ([string]::IsNullOrWhiteSpace($ModRoot)) {
-    $ModRoot = Split-Path -Parent $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($OfficialScriptsZip)) {
+    $OfficialScriptsZip = $script:DefaultOfficialScriptsZip
 }
+$ModRoot = Resolve-ModRoot -ModRoot $ModRoot -ToolsDir $PSScriptRoot
 
 $modPrefabMirror = Join-Path $ModRoot "scripts\prefabs\skinprefabs.lua"
 $modPrefabCustom = Join-Path $ModRoot "scripts\prefabs\kleiskinprefabs.lua"
 $modClothing = Join-Path $ModRoot "scripts\clothing_curios.lua"
 
-function Get-ZipEntryText {
-    param(
-        [string]$ZipPath,
-        [string]$EntryPath
-    )
-
-    $zip = [IO.Compression.ZipFile]::OpenRead($ZipPath)
-    try {
-        $entry = $zip.Entries | Where-Object { $_.FullName -eq $EntryPath }
-        if (-not $entry) {
-            throw "Zip entry not found: $EntryPath"
-        }
-
-        $reader = New-Object IO.StreamReader($entry.Open())
-        try {
-            return $reader.ReadToEnd()
-        }
-        finally {
-            $reader.Dispose()
-        }
-    }
-    finally {
-        $zip.Dispose()
-    }
-}
-
-function Normalize-Name {
-    param([string]$Name)
-
-    if ($Name.StartsWith("custom_")) {
-        return $Name.Substring(7)
-    }
-
-    return $Name
-}
-
 function Get-PrefabSkinNamesFromText {
     param([string]$Text)
 
-    $matches = [regex]::Matches($Text, 'CreatePrefabSkin\("([^"]+)"')
-    foreach ($match in $matches) {
+    foreach ($match in [regex]::Matches($Text, 'CreatePrefabSkin\("([^"]+)"')) {
         $match.Groups[1].Value
     }
 }
@@ -64,56 +27,56 @@ function Get-PrefabSkinNamesFromText {
 function Get-TopLevelKeysFromText {
     param([string]$Text)
 
-    $matches = [regex]::Matches($Text, '(?m)^\s*([A-Za-z0-9_]+)\s*=')
-    foreach ($match in $matches) {
+    foreach ($match in [regex]::Matches($Text, '(?m)^\s*([A-Za-z0-9_]+)\s*=')) {
         $match.Groups[1].Value
     }
 }
 
-function Get-TopLevelKeysFromFile {
-    param([string]$Path)
+$officialEntries = Get-ZipEntriesText -ZipPath $OfficialScriptsZip -EntryPaths @(
+    'scripts/prefabs/skinprefabs.lua',
+    'scripts/clothing.lua'
+)
+$officialPrefabText = $officialEntries['scripts/prefabs/skinprefabs.lua']
+$officialClothingText = $officialEntries['scripts/clothing.lua']
 
-    $text = Get-Content -LiteralPath $Path -Raw
-    Get-TopLevelKeysFromText $text
-}
+$mirrorNames = @(Get-PrefabSkinNamesFromText (Get-Content -LiteralPath $modPrefabMirror -Raw) | Sort-Object -Unique)
+$customNormNames = @(Get-PrefabSkinNamesFromText (Get-Content -LiteralPath $modPrefabCustom -Raw) |
+    ForEach-Object { Remove-CustomPrefix $_ } |
+    Sort-Object -Unique)
 
-function Get-PrefabSkinNamesFromFile {
-    param([string]$Path)
+$officialPrefabNames = @(Get-PrefabSkinNamesFromText $officialPrefabText | Sort-Object -Unique)
+$modPrefabNames = @($mirrorNames + $customNormNames | Sort-Object -Unique)
 
-    $text = Get-Content -LiteralPath $Path -Raw
-    Get-PrefabSkinNamesFromText $text
-}
-
-if (-not (Test-Path -LiteralPath $OfficialScriptsZip)) {
-    throw "Official scripts.zip not found: $OfficialScriptsZip"
-}
-
-$officialPrefabText = Get-ZipEntryText -ZipPath $OfficialScriptsZip -EntryPath "scripts/prefabs/skinprefabs.lua"
-$officialClothingText = Get-ZipEntryText -ZipPath $OfficialScriptsZip -EntryPath "scripts/clothing.lua"
-
-$officialPrefabNames = Get-PrefabSkinNamesFromText $officialPrefabText | Sort-Object -Unique
-$modPrefabNames = @(
-    Get-PrefabSkinNamesFromFile $modPrefabMirror
-    Get-PrefabSkinNamesFromFile $modPrefabCustom | ForEach-Object { Normalize-Name $_ }
-) | Sort-Object -Unique
-
-$missingPrefabNames = Compare-Object -ReferenceObject $officialPrefabNames -DifferenceObject $modPrefabNames -PassThru |
+$missingPrefabNames = @(Compare-Object -ReferenceObject $officialPrefabNames -DifferenceObject $modPrefabNames -PassThru |
     Where-Object { $_ -in $officialPrefabNames } |
-    Sort-Object -Unique
+    Sort-Object -Unique)
 
-$officialClothingNames = Get-TopLevelKeysFromText $officialClothingText | Sort-Object -Unique
-$modClothingNames = Get-TopLevelKeysFromFile $modClothing | ForEach-Object { Normalize-Name $_ } | Sort-Object -Unique
+$expectedCustomNames = @($officialPrefabNames | Where-Object { -not (Test-IsExcludedFromCustomLayer $_) })
+$missingCustomNames = @($expectedCustomNames | Where-Object { $_ -notin $customNormNames } | Sort-Object -Unique)
 
-$missingClothingNames = Compare-Object -ReferenceObject $officialClothingNames -DifferenceObject $modClothingNames -PassThru |
+$officialClothingNames = @(Get-TopLevelKeysFromText $officialClothingText | Sort-Object -Unique)
+$modClothingNames = @(Get-TopLevelKeysFromText (Get-Content -LiteralPath $modClothing -Raw) |
+    ForEach-Object { Remove-CustomPrefix $_ } |
+    Sort-Object -Unique)
+
+$missingClothingNames = @(Compare-Object -ReferenceObject $officialClothingNames -DifferenceObject $modClothingNames -PassThru |
     Where-Object { $_ -in $officialClothingNames } |
-    Sort-Object -Unique
+    Sort-Object -Unique)
 
 Write-Output ("OFFICIAL_PREFAB_SKINS=" + $officialPrefabNames.Count)
 Write-Output ("MOD_PREFAB_SKINS_NORMALIZED=" + $modPrefabNames.Count)
 Write-Output ("MISSING_PREFAB_SKINS=" + $missingPrefabNames.Count)
+Write-Output ("MOD_PREFAB_CUSTOM_NORMALIZED=" + $customNormNames.Count)
+Write-Output ("MISSING_CUSTOM_PREFAB_SKINS=" + $missingCustomNames.Count)
 Write-Output ""
 Write-Output "Missing official prefab skin names:"
 $missingPrefabNames | ForEach-Object { Write-Output ("- " + $_) }
+
+if ($missingCustomNames.Count -gt 0) {
+    Write-Output ""
+    Write-Output "Official prefab skins missing from active custom layer (kleiskinprefabs.lua):"
+    $missingCustomNames | ForEach-Object { Write-Output ("- " + $_) }
+}
 
 Write-Output ""
 Write-Output ("OFFICIAL_CLOTHING_KEYS=" + $officialClothingNames.Count)
